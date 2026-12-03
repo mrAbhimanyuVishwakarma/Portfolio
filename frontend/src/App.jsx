@@ -19,6 +19,15 @@ function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isLegalModalOpen, setIsLegalModalOpen] = useState(false);
   const lenisRef = useRef(null);
+
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (isLegalModalOpen || isMenuOpen) {
+      lenisRef.current.stop();
+    } else {
+      lenisRef.current.start();
+    }
+  }, [isLegalModalOpen, isMenuOpen]);
   const [currentPage, setCurrentPage] = useState(() => {
     if (typeof window !== 'undefined') {
       const validHashes = new Set(['', '#', '#about', '#experience', '#work', '#arcade', '#contact']);
@@ -223,7 +232,7 @@ function App() {
     sections.forEach(section => revealObserver.observe(section));
 
     // Scroll to Top & Autohide Navbar Logic using Lenis hook
-    let navElement = document.querySelector('nav');
+    let navElement = document.querySelector('nav:not(.footer-nav)');
     let scrollState = false;
     
     const handleLenisScroll = (e) => {
@@ -235,9 +244,14 @@ function App() {
         setShowScrollTop(shouldShowScroll);
       }
 
-      if (!navElement) navElement = document.querySelector('nav');
+      if (!navElement) navElement = document.querySelector('nav:not(.footer-nav)');
       if (navElement) {
         navElement.classList.remove('nav--hidden');
+        if (currentScrollY > 40) {
+          navElement.classList.add('nav--scrolled');
+        } else {
+          navElement.classList.remove('nav--scrolled');
+        }
       }
     };
     lenisInstance.on('scroll', handleLenisScroll);
