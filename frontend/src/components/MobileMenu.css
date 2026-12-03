@@ -253,6 +253,10 @@
   transform: scale(0.97);
 }
 
+.mobile-lang-wrapper {
+  position: relative;
+}
+
 .mobile-lang-picker {
   display: flex;
   align-items: center;
@@ -261,7 +265,7 @@
   border-radius: 8px;
   font-size: 1.05rem;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .mobile-menu-overlay.dark .mobile-lang-picker {
@@ -277,13 +281,81 @@
 }
 
 .lang-flag {
-  font-size: 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   line-height: 1;
 }
 
 .lang-arrow {
   font-size: 0.8rem;
   opacity: 0.75;
+  transition: transform 0.2s ease;
+}
+
+.lang-arrow.open {
+  transform: rotate(180deg);
+}
+
+.mobile-lang-dropdown {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  min-width: 150px;
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  border-radius: 10px;
+  z-index: 100010;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.mobile-menu-overlay.dark .mobile-lang-dropdown {
+  background: rgba(38, 35, 31, 0.96);
+  border: 1px solid rgba(230, 227, 223, 0.22);
+}
+
+.mobile-menu-overlay.light .mobile-lang-dropdown {
+  background: rgba(243, 240, 236, 0.96);
+  border: 1px solid rgba(61, 57, 53, 0.2);
+}
+
+.mobile-lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.mobile-menu-overlay.dark .mobile-lang-option:hover,
+.mobile-menu-overlay.dark .mobile-lang-option.active {
+  background: rgba(230, 227, 223, 0.14);
+}
+
+.mobile-menu-overlay.light .mobile-lang-option:hover,
+.mobile-menu-overlay.light .mobile-lang-option.active {
+  background: rgba(61, 57, 53, 0.12);
+}
+
+.lang-option-code {
+  font-weight: 700;
+  min-width: 24px;
+  letter-spacing: 0.03em;
+}
+
+.lang-option-label {
+  opacity: 0.85;
 }
 
 /* Social Links */

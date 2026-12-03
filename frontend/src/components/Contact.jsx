@@ -1,4 +1,7 @@
+import { useLanguage } from '../context/LanguageContext';
+
 const Contact = ({ onNavigate, openLegalModal }) => {
+  const { t } = useLanguage();
   const followers = '5K+';
   const connections = '500+';
 
@@ -10,7 +13,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
 
       const toast = document.createElement('div');
       toast.className = 'toast-notification';
-      toast.textContent = 'Email copied to clipboard!';
+      toast.textContent = t('contact.emailCopied');
       Object.assign(toast.style, {
         position: 'fixed', bottom: '100px', left: '50%', transform: 'translateX(-50%) translateY(20px)',
         background: 'var(--text)', color: '#090b10', padding: '12px 24px', borderRadius: '999px',
@@ -33,7 +36,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
 
   return (
     <section className="section" id="about">
-      <p className="section-label">About Me</p>
+      <p className="section-label">{t('contact.sectionLabel')}</p>
 
       <div className="hero-contact-layout">
         {/* Left Side: Custom LinkedIn Card */}
@@ -50,19 +53,19 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     <path d="M9 12l2 2 4-4" />
                   </svg>
-                  <div className="badge-tooltip">Verified</div>
+                  <div className="badge-tooltip">{t('contact.verified')}</div>
                 </div>
                 <div className="badge-wrapper">
                   <svg className="premium-badge" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                   </svg>
-                  <div className="badge-tooltip">LinkedIn Premium</div>
+                  <div className="badge-tooltip">{t('contact.linkedinPremium')}</div>
                 </div>
               </div>
               <div className="card-bio">
-                <div style={{ color: 'var(--text)', fontSize: '18px', marginBottom: '5px' }}>Software Development Engineer</div>
+                <div style={{ color: 'var(--text)', fontSize: '18px', marginBottom: '5px' }}>{t('contact.role')}</div>
                 <div style={{ color: 'var(--muted)', fontSize: '17px' }}>
-                  Bengaluru, Karnataka, India
+                  {t('contact.location')}
                   <div style={{ marginTop: '6px' }}>
                     <a
                       href="#contact"
@@ -77,7 +80,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                         }
                       }}
                     >
-                      Contact
+                      {t('contact.contactLink')}
                     </a>
                   </div>
                 </div>
@@ -85,7 +88,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
 
               <div className="card-footer">
                 <div className="card-stats">
-                  <span className="stat" title="Followers">
+                  <span className="stat" title={t('contact.followers')}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                       <circle cx="9" cy="7" r="4"></circle>
@@ -94,7 +97,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                     </svg>
                     {followers}
                   </span>
-                  <span className="stat" title="Connections">
+                  <span className="stat" title={t('contact.connections')}>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                       <circle cx="9" cy="7" r="4"></circle>
@@ -102,7 +105,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                     {connections}
                   </span>
                 </div>
-                <a href="https://www.linkedin.com/in/mrabhimanyu/" target="_blank" rel="noopener noreferrer" className="hire-me-btn">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/mrabhimanyu/" target="_blank" rel="noopener noreferrer" className="hire-me-btn">{t('contact.linkedinBtn')}</a>
               </div>
             </div>
           </div>
@@ -111,12 +114,10 @@ const Contact = ({ onNavigate, openLegalModal }) => {
         {/* Name Summary / Hero Shell */}
         <div className="hero-summary-cell">
           <div className="hero-shell">
-            <h1 className="hero-greeting-title">Hi,&nbsp;&nbsp;I'm Abhimanyu</h1>
+            <h1 className="hero-greeting-title">{t('contact.greeting')}</h1>
 
             <div className="about-summary" style={{ margin: '1.2rem 0 1.6rem 0' }}>
-              <p className="hero-intro-desc">
-                <strong>I</strong> specialize in designing high performance applications using <strong>Java, Spring Boot, Kafka,</strong> and <strong>Microservices</strong>. I <strong>love</strong> exploring <strong>new technologies</strong> to deliver impactful solutions. Let's <strong>connect</strong> and <strong>explore</strong> how I can contribute to your team's <strong>success</strong>!
-              </p>
+              <p className="hero-intro-desc" dangerouslySetInnerHTML={{ __html: t('contact.introHtml') }} />
             </div>
 
             <div className="hero-actions">
@@ -128,7 +129,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-                Resume
+                {t('contact.resume')}
               </a>
               <button
                 type="button"
@@ -136,7 +137,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                 onClick={openLegalModal}
                 style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
               >
-                Privacy & Legal
+                {t('contact.privacyLegal')}
               </button>
             </div>
           </div>
@@ -154,7 +155,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                 </svg>
               </div>
               <div>
-                <p className="contact-name">Email</p>
+                <p className="contact-name">{t('contact.email')}</p>
                 <p className="contact-handle">abhimanyuvishwakarma9228@gmail.com</p>
               </div>
             </div>

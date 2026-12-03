@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import './Arcade.css';
 import FighterJetGame from './FighterJetGame';
 import F1RaceGame from './F1RaceGame';
+import { useLanguage } from '../context/LanguageContext';
 
 // Load skins dynamically from assets
 const footballImports = import.meta.glob('../assets/Mini Game/Football/*.{png,jpg,jpeg,svg}', { eager: true, import: 'default' });
@@ -13,6 +14,7 @@ const skins = [
 ];
 
 const Arcade = ({ onNavigate }) => {
+  const { t } = useLanguage();
   // Game Selector Popup is open by default on first visit
   const [isGameSelectorOpen, setIsGameSelectorOpen] = useState(true);
   const [selectedGame, setSelectedGame] = useState('football'); // 'football' | 'f1' | 'jet'
@@ -383,10 +385,10 @@ const Arcade = ({ onNavigate }) => {
             </button>
 
             <div className="game-modal-header">
-              <span className="game-modal-badge">🕹️ Arcade Game Hub</span>
-              <h2 className="game-modal-title">Select a Game to Play</h2>
+              <span className="game-modal-badge">{t('arcade.hubBadge')}</span>
+              <h2 className="game-modal-title">{t('arcade.selectTitle')}</h2>
               <p className="game-modal-subtitle">
-                Choose an arcade mini-game to launch in the interactive arena below.
+                {t('arcade.selectSubtitle')}
               </p>
             </div>
 
@@ -398,9 +400,9 @@ const Arcade = ({ onNavigate }) => {
                 </div>
                 
                 <div className="featured-card-body">
-                  <h3 className="featured-card-title">Ball Striker Challenge</h3>
+                  <h3 className="featured-card-title">{t('arcade.ballTitle')}</h3>
                   <p className="featured-card-desc">
-                    Physics-driven shooting game. Slingshot or swipe the ball, hit the top net or hoop, and switch ball skins!
+                    {t('arcade.ballDesc')}
                   </p>
                   
                   <button 
@@ -412,7 +414,7 @@ const Arcade = ({ onNavigate }) => {
                       resetBallPosition();
                     }}
                   >
-                    Launch Game 🎯
+                    {t('arcade.launchGame')}
                   </button>
                 </div>
               </div>
@@ -424,11 +426,11 @@ const Arcade = ({ onNavigate }) => {
                   <div>
                     <div className="compact-card-top">
                       <span className="compact-card-icon">🏎️</span>
-                      <span className="modal-status-badge status-live">Live Playable</span>
+                      <span className="modal-status-badge status-live">{t('arcade.livePlayable')}</span>
                     </div>
-                    <h3 className="compact-card-title">F1 Speed Sprint</h3>
+                    <h3 className="compact-card-title">{t('arcade.f1Title')}</h3>
                     <p className="compact-card-desc">
-                      3D Grand Prix arcade racer inspired by Super Star Car. Battle 7 AI rivals, hit curves, activate DRS Nitro, and claim P1!
+                      {t('arcade.f1Desc')}
                     </p>
                   </div>
                   <button 
@@ -439,7 +441,7 @@ const Arcade = ({ onNavigate }) => {
                       setIsGameSelectorOpen(false);
                     }}
                   >
-                    Launch F1 Sprint 🏎️
+                    {t('arcade.launchF1')}
                   </button>
                 </div>
 
@@ -448,11 +450,11 @@ const Arcade = ({ onNavigate }) => {
                   <div>
                     <div className="compact-card-top">
                       <span className="compact-card-icon">✈️</span>
-                      <span className="modal-status-badge status-live">Live Playable</span>
+                      <span className="modal-status-badge status-live">{t('arcade.livePlayable')}</span>
                     </div>
-                    <h3 className="compact-card-title">Sky Strike: Fighter Jet</h3>
+                    <h3 className="compact-card-title">{t('arcade.jetTitle')}</h3>
                     <p className="compact-card-desc">
-                      Supersonic aerial combat shooter. Engage enemy squadrons, dodge barrages, collect weapon upgrades, and defeat bosses!
+                      {t('arcade.jetDesc')}
                     </p>
                   </div>
                   <button 
@@ -463,7 +465,7 @@ const Arcade = ({ onNavigate }) => {
                       setIsGameSelectorOpen(false);
                     }}
                   >
-                    Launch Sky Strike ✈️
+                    {t('arcade.launchJet')}
                   </button>
                 </div>
               </div>
@@ -481,39 +483,38 @@ const Arcade = ({ onNavigate }) => {
             type="button" 
             className="arcade-btn" 
             onClick={() => onNavigate('home', 'top')}
-            aria-label="Back to Portfolio"
+            aria-label={t('arcade.backToPortfolio')}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
-            Back to Portfolio
+            {t('arcade.backToPortfolio')}
           </button>
 
           <button 
             type="button" 
             className="arcade-btn arcade-btn-primary" 
             onClick={() => setIsGameSelectorOpen(true)}
-            aria-label="Select Game"
+            aria-label={t('arcade.selectGameBtn')}
           >
-            🕹️ Select Game
+            {t('arcade.selectGameBtn')}
           </button>
         </div>
 
         <div className="arcade-badge-group">
           <div className="arcade-status-badge">
             <span className="arcade-pulse-dot"></span>
-            Arcade Zone
+            {t('arcade.arcadeZone')}
           </div>
         </div>
       </div>
 
       {/* Header */}
       <header className="arcade-header">
-        <h1 className="arcade-title">Arcade & Mini Games</h1>
+        <h1 className="arcade-title">{t('arcade.pageTitle')}</h1>
         <p className="arcade-subtitle">
-          Interactive games built right into the browser. 
-          Pull back and release to shoot the ball into the top goal, or choose another game above!
+          {t('arcade.pageSubtitle')}
         </p>
       </header>
 
