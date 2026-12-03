@@ -109,7 +109,7 @@ const Projects = () => {
       images: getProjectImages("axepower")
     },
     {
-      title: "EatOne1",
+      title: "EatOne",
       desc: [
         "Built a production-ready full-stack snack storefront with responsive product discovery, customer accounts, wishlists, persistent shopping bags, saved addresses, order history, and server-validated checkout flows.",
         "Engineered a protected owner dashboard for catalog, inventory, order, subscriber, and sales-insight management using an Express API, Supabase PostgreSQL, Vercel Functions, and Razorpay-ready payments."
@@ -118,7 +118,7 @@ const Projects = () => {
       liveUrl: "https://eatone1.vercel.app/",
       tech: ["React", "Vite", "Express", "Supabase", "PostgreSQL", "Vercel"],
       visibility: "Public",
-      images: getProjectImages("eatone1")
+      images: getProjectImages("eatone")
     },
     {
       title: "SmoothCam",
