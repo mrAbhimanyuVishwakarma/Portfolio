@@ -1,6 +1,8 @@
 import ThemeToggle from './ThemeToggle';
+import { useLanguage } from '../context/LanguageContext';
 
 const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
+  const { t } = useLanguage();
   const handleScrollTop = (e) => {
     e.preventDefault();
     if (window.location.hash && window.location.hash !== '') {
@@ -29,7 +31,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
               if (onNavigate) onNavigate('home', 'about');
             }}
           >
-            About
+            {t('nav.about')}
           </a>
         </li>
         <li>
@@ -40,7 +42,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
               if (onNavigate) onNavigate('home', 'experience');
             }}
           >
-            Experience
+            {t('nav.experience')}
           </a>
         </li>
         <li>
@@ -51,7 +53,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
               if (onNavigate) onNavigate('home', 'work');
             }}
           >
-            Projects
+            {t('nav.projects')}
           </a>
         </li>
         <li>
@@ -63,7 +65,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
               if (onNavigate) onNavigate('arcade');
             }}
           >
-            Arcade
+            {t('nav.arcade')}
           </a>
         </li>
         <li>
@@ -75,7 +77,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
               if (onNavigate) onNavigate('contact');
             }}
           >
-            Contact
+            {t('nav.contact')}
           </a>
         </li>
       </ul>
