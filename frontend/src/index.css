@@ -50,12 +50,13 @@ html[data-theme="light"] {
   background: rgba(255, 255, 255, 0.06);
   color: var(--text);
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, width 0.25s ease, height 0.25s ease;
 }
 
 .theme-toggle svg {
   width: 20px;
   height: 20px;
+  transition: width 0.25s ease, height 0.25s ease;
 }
 
 .theme-toggle:hover {
@@ -104,6 +105,7 @@ body {
   background-color: transparent;
   color: var(--text);
   min-height: 100vh;
+  padding-top: 62px;
   position: relative;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -291,9 +293,13 @@ footer {
   z-index: 2;
 }
 
-nav {
-  position: sticky;
+nav:not(.footer-nav) {
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  box-sizing: border-box;
   z-index: 100;
   background: rgba(8, 10, 16, 0.7);
   backdrop-filter: blur(14px);
@@ -305,11 +311,42 @@ nav {
   justify-content: flex-end;
   gap: 1rem;
   height: 62px;
-  transition: transform 0.3s ease-in-out, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.3s ease-in-out, height 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+nav.nav--scrolled {
+  height: 32px;
+}
+
+nav.nav--scrolled .nav-title {
+  font-size: 14px;
+}
+
+nav.nav--scrolled .nav-links {
+  gap: 1.5rem;
+}
+
+nav.nav--scrolled .nav-links a {
+  font-size: 12px;
+}
+
+nav.nav--scrolled .theme-toggle {
+  width: 24px;
+  height: 24px;
+}
+
+nav.nav--scrolled .theme-toggle svg {
+  width: 13px;
+  height: 13px;
+}
+
+nav.nav--scrolled .nav-logo {
+  width: 24px;
+  height: 24px;
 }
 
 /* Light mode navbar */
-html[data-theme="light"] nav {
+html[data-theme="light"] nav:not(.footer-nav) {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -365,7 +402,7 @@ nav.nav--hidden {
   background: rgba(255, 255, 255, 0.06);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
   overflow: hidden;
-  transition: transform 0.15s ease-out;
+  transition: transform 0.15s ease-out, width 0.25s ease, height 0.25s ease;
 }
 
 .nav-title {
@@ -378,6 +415,7 @@ nav.nav--hidden {
   text-decoration: none;
   text-shadow: none;
   white-space: nowrap;
+  transition: font-size 0.25s ease;
 }
 
 .nav-avatar {
@@ -391,6 +429,7 @@ nav.nav--hidden {
   display: flex;
   gap: 2rem;
   list-style: none;
+  transition: gap 0.25s ease;
 }
 
 .nav-links a {
@@ -399,7 +438,7 @@ nav.nav--hidden {
   color: var(--text);
   text-decoration: none;
   letter-spacing: 0.04em;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, font-size 0.25s ease;
 }
 
 .nav-links a:hover {
@@ -1346,7 +1385,11 @@ footer {
 }
 
 @media (max-width: 768px) {
-  nav {
+  body {
+    padding-top: 58px;
+  }
+
+  nav:not(.footer-nav) {
     padding: 0 1.25rem;
     height: 58px;
   }
