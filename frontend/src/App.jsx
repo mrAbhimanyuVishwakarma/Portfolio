@@ -91,51 +91,35 @@ function App() {
         }
       });
     } else {
+      const wasHome = currentPage === 'home';
       setCurrentPage('home');
       if (targetId === 'top' || !targetId) {
         if (window.location.hash && window.location.hash !== '') {
           window.history.pushState(null, '', window.location.pathname);
         }
-        requestAnimationFrame(() => {
+        const scrollTopSmooth = () => {
           lenisRef.current?.resize();
           if (lenisRef.current) {
-            lenisRef.current.scrollTo(0, { duration: 0.8 });
-          }
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        setTimeout(() => {
-          lenisRef.current?.resize();
-          if (window.scrollY > 40) {
-            if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.4 });
-            else window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }, 120);
-      } else if (targetId === 'about') {
-        window.location.hash = '#about';
-        const scrollToAbout = () => {
-          lenisRef.current?.resize();
-          const targetElement = document.getElementById('about');
-          if (targetElement) {
-            const navbarHeight = document.querySelector('nav')?.offsetHeight || 62;
-            if (lenisRef.current) {
-              lenisRef.current.scrollTo(targetElement, { offset: -navbarHeight, duration: 0.8 });
-            } else {
-              targetElement.scrollIntoView({ behavior: 'smooth' });
-            }
+            lenisRef.current.scrollTo(0, { duration: 0.9 });
           } else {
-            if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.8 });
-            else window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         };
-        requestAnimationFrame(scrollToAbout);
-        setTimeout(scrollToAbout, 120);
-      } else if (targetId === 'work' || targetId === 'experience' || targetId === 'privacy-policy') {
-        window.location.hash = `#${targetId}`;
+        if (wasHome) {
+          requestAnimationFrame(scrollTopSmooth);
+        } else {
+          setTimeout(scrollTopSmooth, 60);
+        }
+      } else if (targetId === 'about' || targetId === 'work' || targetId === 'experience') {
+        const nextHash = `#${targetId}`;
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, '', nextHash);
+        }
         const scrollToTarget = () => {
           lenisRef.current?.resize();
           const targetElement = document.getElementById(targetId);
           if (targetElement) {
-            const navbarHeight = document.querySelector('nav')?.offsetHeight || 62;
+            const navbarHeight = document.querySelector('nav:not(.footer-nav)')?.offsetHeight || 62;
             if (lenisRef.current) {
               lenisRef.current.scrollTo(targetElement, { offset: -navbarHeight, duration: 1.0 });
             } else {
@@ -143,11 +127,14 @@ function App() {
             }
           }
         };
-        requestAnimationFrame(scrollToTarget);
-        setTimeout(scrollToTarget, 120);
+        if (wasHome) {
+          requestAnimationFrame(scrollToTarget);
+        } else {
+          setTimeout(scrollToTarget, 60);
+        }
       }
     }
-  }, []);
+  }, [currentPage]);
 
   const handleNavigateRef = useRef(handleNavigate);
   useEffect(() => {

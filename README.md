@@ -25,19 +25,22 @@ The personal portfolio of **Abhimanyu Vishwakarma**, showcasing full-stack syste
 
 | Project | What It Is | Tech Stack |
 |---|---|---|
-| [**AxeDrobe**](https://axedrobe.vercel.app/) | Full-stack e-commerce order management system with independent inventory, notification, and purchasing modules. | `Java`, `Spring Boot`, `React`, `Kafka`, `MySQL`, `Docker` |
-| [**AxePower**](https://axepower.vercel.app) | Windows desktop utility that automatically switches laptop power plans (Eco, Smart, Beast) based on charging state. | `C#`, `.NET 8`, `WPF`, `MVVM` |
-| [**SmoothCam**](https://smoothcam.vercel.app) | Virtual webcam software boosting camera feeds up to 60 FPS and 4K via motion-estimated frame interpolation. | `C++`, `DirectShow`, `DirectML`, `OpenCV`, `DirectX 11` |
-| [**Safarnama**](https://safarnama-music.vercel.app) | Nostalgic travel music application simulating road trips and monsoon journeys using procedural Web Audio soundscapes. | `React`, `Vite`, `Web Audio API`, `CSS3` |
+| [**AxeDrobe**](https://axedrobe.mrabhimanyu.com/) | Full-stack e-commerce order management system with independent inventory, notification, and purchasing modules. | `Java`, `Spring Boot`, `React`, `Kafka`, `MySQL`, `Docker` |
+| [**Brownie Water Tracker**](https://watertrackerbrownie.mrabhimanyu.com/) | Cross-platform hydration tracker with animated capybara mascots, daily goals, streaks, and optional Supabase backup. | `React Native`, `Expo`, `TypeScript`, `Supabase`, `RevenueCat` |
+| [**AxePower**](https://axepower.mrabhimanyu.com/) | Windows desktop utility that automatically switches laptop power plans (Eco, Smart, Beast) based on charging state. | `C#`, `.NET 8`, `WPF`, `MVVM` |
+| [**EatOne**](https://eatone.store/) | Full-stack snack storefront with customer accounts, persistent bags, server-validated checkout, and protected owner dashboard. | `React`, `Vite`, `Express`, `Supabase`, `PostgreSQL`, `Vercel` |
+| [**SmoothCam**](https://smoothcam.mrabhimanyu.com/) | Virtual webcam software boosting camera feeds up to 60 FPS and 4K via motion-estimated frame interpolation. | `C++`, `DirectShow`, `DirectML`, `OpenCV`, `DirectX 11` |
+| [**Safarnama**](https://safarnama.mrabhimanyu.com/) | Nostalgic travel music application simulating road trips and monsoon journeys using procedural Web Audio soundscapes. | `React`, `Vite`, `Web Audio API`, `CSS3` |
 | [**SyncNotes**](https://github.com/mrAbhimanyuVishwakarma/syncnotes-mobilehost) | Browser extension and mobile companion app for floating notes and cross-device document sync. | `JavaScript`, `Chrome Extension API`, `PeerJS` |
 | [**AuraTube**](https://github.com/mrAbhimanyuVishwakarma/AuraTube) | Full-stack media utility with real-time SSE progress tracking and automated Google Drive upload workflows. | `Python`, `FastAPI`, `React`, `Docker` |
-| [**HouseHelp_dgp**](https://househelp-dgp.vercel.app/) | Mobile-first platform connecting households with verified domestic services and dynamic pricing. | `JavaScript`, `HTML5`, `CSS3`, `Design Tokens` |
+| [**HouseHelp_dgp**](https://househelp.mrabhimanyu.com/) | Mobile-first platform connecting households with verified domestic services and dynamic pricing. | `JavaScript`, `HTML5`, `CSS3`, `Design Tokens` |
 
 ---
 
 ## Features & Engineering Highlights
 
 - 🌗 **Pure Monochrome Theme Engine**: Zero-FOUC Dark & Light modes powered strictly by pure CSS variables, synchronous HTML `<head>` attribute injection, and automatic synchronization between `localStorage` and system `prefers-color-scheme`.
+- 🌐 **Multi-Language Support (`EN`, `DE`, `FR`, `ES`, `JA`)**: Instant full-site translation powered by React Context (`LanguageContext`) with `localStorage` persistence and pickers in both the footer bar and mobile drawer.
 - 🧭 **Intelligent Deep Routing & Smooth Scroll**: Hash-based page transitions (`#about`, `#experience`, `#work`, `#arcade`, `#contact`) powered by Lenis smooth scrolling with dynamic scroll-limit resizing (`lenis.resize()`) to prevent scroll desync across variable page heights. Unknown URLs and hashes auto-redirect cleanly to `/`.
 - 📱 **Responsive Mobile-First Architecture**: Handcrafted breakpoints tailored for mobile phones, foldables, tablets, and ultrawide screens. Features a balanced 3-column mobile navigation grid eliminating orphan-line wrapping.
 - 🔍 **Industrial SEO & Structured Data**: Static OpenGraph and Twitter Cards metadata, canonical URLs, XML Sitemap, strict Robots directives, and comprehensive Schema.org (`Person` + `ProfilePage`) JSON-LD graph.

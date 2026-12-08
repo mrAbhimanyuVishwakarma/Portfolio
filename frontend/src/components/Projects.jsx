@@ -80,7 +80,7 @@ const Projects = () => {
         "Integrated a React frontend with server-side to support product browsing, checkout placement, inventory updates, and scalable microservices communication."
       ],
       url: "https://github.com/mrAbhimanyuVishwakarma/E-Commerce-Order-Management-System",
-      liveUrl: "https://axedrobe.vercel.app/",
+      liveUrl: "https://axedrobe.mrabhimanyu.com/",
       tech: ["Java", "Spring Boot", "React", "Kafka", "MySQL", "Docker"],
       visibility: "Public",
       images: getProjectImages("axedrobe")
@@ -92,8 +92,8 @@ const Projects = () => {
         "Developed an interactive mascot pool with six animated characters, optional Supabase cloud backup, and Google Play premium purchase support through RevenueCat."
       ],
       url: "https://github.com/mrAbhimanyuVishwakarma/Water-Tracker",
-      liveUrl: "https://watertrackerbrownie.vercel.app/",
-      downloadUrl: "https://watertrackerbrownie.vercel.app/download",
+      liveUrl: "https://watertrackerbrownie.mrabhimanyu.com/",
+      downloadUrl: "https://watertrackerbrownie.mrabhimanyu.com/download",
       tech: ["React Native", "Expo", "TypeScript", "Supabase", "RevenueCat"],
       visibility: "Public",
       images: getProjectImages("Brownie Water Tracker")
@@ -105,7 +105,7 @@ const Projects = () => {
         "Developed using C#, WPF, and .NET 8 with a premium Fluent Dark UI. Implemented strict MVVM architecture, background auto-switching, and safe powercfg modifications."
       ],
       url: "https://github.com/mrAbhimanyuVishwakarma/AxePower_Download.git",
-      liveUrl: "https://axepower.vercel.app",
+      liveUrl: "https://axepower.mrabhimanyu.com/",
       downloadUrl: "https://github.com/mrAbhimanyuVishwakarma/AxePower_Download/releases",
       tech: ["C#", ".NET 8", "WPF", "MVVM"],
       visibility: "Public",
@@ -118,7 +118,7 @@ const Projects = () => {
         "Engineered a protected owner dashboard for catalog, inventory, order, subscriber, and sales-insight management using an Express API, Supabase PostgreSQL, Vercel Functions, and Razorpay-ready payments."
       ],
       url: "https://github.com/mrAbhimanyuVishwakarma/Eatone1",
-      liveUrl: "https://eatone1.vercel.app/",
+      liveUrl: "https://eatone.store/",
       tech: ["React", "Vite", "Express", "Supabase", "PostgreSQL", "Vercel"],
       visibility: "Public",
       images: getProjectImages("eatone")
@@ -130,7 +130,7 @@ const Projects = () => {
         "Engineered with C++, DirectShow virtual camera driver, OpenCV/DirectML processing, background segmentation blur, low-light boost, noise reduction, and smart auto-framing."
       ],
       url: "https://github.com/mrAbhimanyuVishwakarma/SmoothCam.git",
-      liveUrl: "https://smoothcam.vercel.app",
+      liveUrl: "https://smoothcam.mrabhimanyu.com/",
       downloadUrl: "https://github.com/mrAbhimanyuVishwakarma/SmoothCam/releases",
       tech: ["C++", "DirectShow", "DirectML", "OpenCV", "DirectX 11"],
       visibility: "Public",
@@ -168,7 +168,7 @@ const Projects = () => {
         "Implemented a real-time dynamic pricing calculation engine based on municipal living indices, quick-match booking funnels, and instant WhatsApp booking dispatch."
       ],
       url: "https://github.com/mrAbhimanyuVishwakarma/Househelp.git",
-      liveUrl: "https://househelp-dgp.vercel.app/",
+      liveUrl: "https://househelp.mrabhimanyu.com/",
       tech: ["JavaScript", "HTML5", "CSS", "Vercel"],
       visibility: "Public",
       images: getProjectImages("househelp_dgp")
