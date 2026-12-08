@@ -91,11 +91,6 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
         onClick={() => setIsMenuOpen(!isMenuOpen)}
       >
         <img className="nav-toggle-avatar" src="/avatar-memoji.png" alt="Open menu" width="24" height="24" />
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-          <path d="M4 7h16"></path>
-          <path d="M4 12h16"></path>
-          <path d="M4 17h16"></path>
-        </svg>
       </button>
       <a 
         className="nav-logo" 
