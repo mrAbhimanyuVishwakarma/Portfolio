@@ -61,7 +61,7 @@ export const translations = {
       experienceLabel: 'My Experience',
       experiences: {
         'cognizant-sde': {
-          role: 'Software Development Engineer',
+          role: 'Platform Developer',
           company: 'Cognizant (Travelers Insurance)',
           period: 'July 2024 – Present',
           description:
@@ -266,7 +266,7 @@ export const translations = {
       experienceLabel: 'Meine Erfahrung',
       experiences: {
         'cognizant-sde': {
-          role: 'Software Development Engineer',
+          role: 'Platform Developer',
           company: 'Cognizant (Travelers Insurance)',
           period: 'Juli 2024 – Heute',
           description:
@@ -471,7 +471,7 @@ export const translations = {
       experienceLabel: 'Mon Expérience',
       experiences: {
         'cognizant-sde': {
-          role: 'Ingénieur Développement Logiciel',
+          role: 'Développeur Plateforme',
           company: 'Cognizant (Travelers Insurance)',
           period: 'Juillet 2024 – Présent',
           description:
@@ -676,7 +676,7 @@ export const translations = {
       experienceLabel: 'Mi Experiencia',
       experiences: {
         'cognizant-sde': {
-          role: 'Software Development Engineer',
+          role: 'Platform Developer',
           company: 'Cognizant (Travelers Insurance)',
           period: 'Julio 2024 – Presente',
           description:
@@ -881,7 +881,7 @@ export const translations = {
       experienceLabel: '職務経歴',
       experiences: {
         'cognizant-sde': {
-          role: 'ソフトウェア開発エンジニア',
+          role: 'プラットフォーム開発者',
           company: 'Cognizant (Travelers Insurance)',
           period: '2024年7月 – 現在',
           description:

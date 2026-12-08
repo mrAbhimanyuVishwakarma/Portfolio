@@ -76,12 +76,13 @@ const TECH_ICONS = {
   'Power BI': FaChartBar,
   'Tableau': FaChartPie,
   'Excel': FaFileExcel,
+  'Software Architecture': FaNetworkWired,
 };
 
 const experiencesData = [
   {
     id: 'cognizant-sde',
-    role: 'Software Development Engineer',
+    role: 'Platform Developer',
     company: 'Cognizant (Travelers Insurance)',
     period: 'July 2024 – Present',
     accentColor: '#0066FF',
@@ -89,13 +90,12 @@ const experiencesData = [
     technologies: [
       'Java',
       'Spring Boot',
-      'Docker',
       'Kafka',
       'Python',
       'REST APIs',
-      'MySQL',
       'AWS',
-      'CI/CD'
+      'CI/CD',
+      'Software Architecture'
     ]
   },
   {
