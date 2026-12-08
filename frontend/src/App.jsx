@@ -137,6 +137,50 @@ function App() {
   }, [currentPage]);
 
   const handleNavigateRef = useRef(handleNavigate);
+
+  useEffect(() => {
+    if (currentPage !== 'home') {
+      requestAnimationFrame(() => lenisRef.current?.resize());
+      return;
+    }
+
+    const sections = document.querySelectorAll('.section');
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.nav-links a').forEach((link) => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href');
+            if (href && href.substring(1) === entry.target.id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    sections.forEach((section) => {
+      navObserver.observe(section);
+      revealObserver.observe(section);
+    });
+
+    requestAnimationFrame(() => lenisRef.current?.resize());
+
+    return () => {
+      navObserver.disconnect();
+      revealObserver.disconnect();
+    };
+  }, [currentPage]);
+
   useEffect(() => {
     handleNavigateRef.current = handleNavigate;
   }, [handleNavigate]);
@@ -190,33 +234,6 @@ function App() {
 
     // Dynamic SEO Metadata Injection
     document.title = "Abhimanyu Vishwakarma — Software Development Engineer & Systems Builder";
-
-    // Scroll Observer for active nav items
-    const sections = document.querySelectorAll('.section');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          document.querySelectorAll('.nav-links a').forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href').substring(1) === entry.target.id) {
-              link.classList.add('active');
-            }
-          });
-        }
-      });
-    }, { threshold: 0.5 });
-    sections.forEach(section => observer.observe(section));
-
-    // Reveal Observer
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    sections.forEach(section => revealObserver.observe(section));
 
     // Scroll to Top & Autohide Navbar Logic using Lenis hook
     let navElement = document.querySelector('nav:not(.footer-nav)');
@@ -464,8 +481,6 @@ function App() {
       lenisInstance.destroy();
       document.removeEventListener('click', handleAnchorClick);
       window.removeEventListener('hashchange', handleHashSync);
-      sections.forEach(section => observer.unobserve(section));
-      sections.forEach(section => revealObserver.unobserve(section));
 
       if (!isTouchDevice) {
         magneticElements.forEach(el => {
