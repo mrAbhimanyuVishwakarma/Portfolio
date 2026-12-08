@@ -5,7 +5,7 @@
 The personal portfolio of **Abhimanyu Vishwakarma**, showcasing full-stack systems, event-driven microservices, high-performance desktop utilities, and interactive web applications.
 
 <p align="center">
-  <a href="https://mrabhimanyu.vercel.app"><strong>🌐 Visit the Live Site →</strong></a>
+  <a href="https://mrabhimanyu.com"><strong>🌐 Visit the Live Site →</strong></a>
 </p>
 
 ---
@@ -107,7 +107,7 @@ docker run -d -p 8080:80 --name abhimanyu-portfolio abhimanyu-portfolio
 
 ## Get in Touch
 
-- 🌐 **Website**: [mrabhimanyu.vercel.app](https://mrabhimanyu.vercel.app)
+- 🌐 **Website**: [mrabhimanyu.com](https://mrabhimanyu.com)
 - 💼 **LinkedIn**: [linkedin.com/in/mrabhimanyu](https://www.linkedin.com/in/mrabhimanyu/)
 - 🐙 **GitHub**: [github.com/mrAbhimanyuVishwakarma](https://github.com/mrAbhimanyuVishwakarma)
 - ✉️ **Email**: [abhimanyuvishwakarma9228@gmail.com](mailto:abhimanyuvishwakarma9228@gmail.com)
