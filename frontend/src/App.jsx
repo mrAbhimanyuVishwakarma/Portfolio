@@ -571,7 +571,7 @@ function App() {
           <Football />
         </>
       ) : currentPage === 'contact' ? (
-        <ContactPage onNavigate={handleNavigate} />
+        <ContactPage onNavigate={handleNavigate} openLegalModal={() => setIsLegalModalOpen(true)} />
       ) : (
         <Arcade onNavigate={handleNavigate} />
       )}

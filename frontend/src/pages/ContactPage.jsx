@@ -8,7 +8,7 @@ import './ContactPage.css';
 const EMAIL_ADDRESS = 'abhimanyuvishwakarma9228@gmail.com';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/mrabhimanyu/';
 
-const ContactPage = ({ onNavigate }) => {
+const ContactPage = ({ onNavigate, openLegalModal }) => {
   const { t } = useLanguage();
   const formRef = useRef(null);
 
@@ -260,11 +260,10 @@ const ContactPage = ({ onNavigate }) => {
                     href="#privacy-policy"
                     onClick={(e) => {
                       e.preventDefault();
-                      if (onNavigate) {
-                        onNavigate('home', 'privacy-policy');
-                      } else {
-                        const el = document.getElementById('privacy-policy');
-                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      if (openLegalModal) {
+                        openLegalModal();
+                      } else if (onNavigate) {
+                        onNavigate('home', 'top');
                       }
                     }}
                   >

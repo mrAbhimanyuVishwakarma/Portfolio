@@ -43,7 +43,7 @@ const Contact = ({ onNavigate, openLegalModal }) => {
         <div className="hero-profile-cell">
           <div className="custom-linkedin-card">
             <div className="card-image-container">
-              <img src="/mrAbhimanyu.png" alt="Profile" width="400" height="400" loading="lazy" />
+              <img src="/avatar-memoji.png" alt="Profile" width="400" height="400" loading="lazy" />
             </div>
             <div className="card-content">
               <div className="card-title-area">

@@ -107,7 +107,7 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
         {/* Header: Profile Avatar & Name */}
         <div className="mobile-menu-header">
           <a href="#" onClick={handleScrollTop} className="memoji-wrapper" aria-label="Home">
-            <img src="/mrAbhimanyu.png" alt="Abhimanyu Vishwakarma" className="memoji" width="96" height="96" loading="lazy" />
+            <img src="/avatar-memoji.png" alt="Abhimanyu Vishwakarma" className="memoji" width="96" height="96" loading="lazy" />
           </a>
           <h2 className="mobile-menu-name" onClick={handleScrollTop} style={{ cursor: 'pointer' }}>Abhimanyu Vishwakarma</h2>
         </div>
