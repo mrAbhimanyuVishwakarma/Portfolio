@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { LuX, LuShieldCheck, LuScale } from 'react-icons/lu';
+import { useLanguage } from '../context/LanguageContext';
 import './LegalModal.css';
 
 const LegalModal = ({ isOpen, onClose }) => {
+  const { t } = useLanguage();
   // Close modal on Escape key press
   useEffect(() => {
     if (!isOpen) return;
@@ -46,7 +48,7 @@ const LegalModal = ({ isOpen, onClose }) => {
         <div className="legal-modal-header">
           <h2 id="legal-modal-title" className="legal-modal-title">
             <LuShieldCheck size={22} />
-            Privacy & Legal Notice
+            {t('legal.title')}
           </h2>
           <button
             type="button"
@@ -63,16 +65,16 @@ const LegalModal = ({ isOpen, onClose }) => {
           <div className="legal-section">
             <div className="legal-section-header">
               <LuScale size={18} />
-              <span>Legal Notice & Terms</span>
+              <span>{t('legal.termsTitle')}</span>
             </div>
             <p>
-              <strong>Copyright © 2026 Abhimanyu Vishwakarma.</strong> All rights reserved.
+              <strong>{t('legal.copyrightBold')}</strong> {t('legal.copyrightText')}
             </p>
             <p>
-              <strong>Portfolio Intellectual Property:</strong> All original engineering code, interface designs, interactive prototypes, and architectural concepts authored on this portfolio are the proprietary intellectual property of Abhimanyu Vishwakarma unless otherwise explicitly credited.
+              <strong>{t('legal.ipBold')}</strong> {t('legal.ipText')}
             </p>
             <p>
-              <strong>External Project Demo Usage:</strong> Third-party company names, technology trademarks, and platform logos (such as Java, Spring Boot, Apache Kafka, React, Docker, and AWS) are property of their respective owners. Their mention signifies technical experience and demonstrative capability, not direct endorsement.
+              <strong>{t('legal.demoBold')}</strong> {t('legal.demoText')}
             </p>
           </div>
 
@@ -80,26 +82,26 @@ const LegalModal = ({ isOpen, onClose }) => {
           <div className="legal-section">
             <div className="legal-section-header">
               <LuShieldCheck size={18} />
-              <span>Privacy Policy</span>
+              <span>{t('legal.privacyTitle')}</span>
             </div>
             <p>
-              <strong>Zero Tracking Cookies:</strong> This website operates with a strict privacy-first posture. No third-party tracking cookies, fingerprinting mechanisms, or advertising analytics scripts are loaded or executed.
+              <strong>{t('legal.cookiesBold')}</strong> {t('legal.cookiesText')}
             </p>
             <p>
-              <strong>Local-Only Theme Storage:</strong> Your visual preference (monochrome dark or light theme) is persisted exclusively on your local device via standard browser <code>localStorage</code>. No preference data or analytics ever leave your browser.
+              <strong>{t('legal.storageBold')}</strong> {t('legal.storageText')}
             </p>
             <p>
-              <strong>Voluntary Direct Communication:</strong> If you contact me directly via email or professional profiles, your email address and message contents are kept strictly confidential. They are utilized solely to respond to your inquiry and are never sold, rented, or distributed.
+              <strong>{t('legal.commBold')}</strong> {t('legal.commText')}
             </p>
             <p>
-              <strong>External Links Disclaimer:</strong> Outbound links connect to external platforms (including GitHub, LinkedIn, and live project deployments). Once you navigate beyond this domain, their respective terms of service and privacy practices apply.
+              <strong>{t('legal.linksBold')}</strong> {t('legal.linksText')}
             </p>
           </div>
         </div>
 
         <div className="legal-modal-footer">
           <button type="button" className="legal-modal-btn" onClick={onClose}>
-            Understood
+            {t('legal.understood')}
           </button>
         </div>
       </div>

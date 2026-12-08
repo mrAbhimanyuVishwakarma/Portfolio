@@ -35,6 +35,7 @@ import {
   SiIntellijidea
 } from 'react-icons/si';
 import { VscCode } from 'react-icons/vsc';
+import { useLanguage } from '../context/LanguageContext';
 import './Experience.css';
 
 const approachesData = [
@@ -157,21 +158,27 @@ const skillCategoriesData = [
 ];
 
 const Experience = () => {
+  const { t } = useLanguage();
+  const translatedApproaches = t('experience.approaches');
+  const translatedExperiences = t('experience.experiences');
+  const translatedSkillCats = t('experience.skillCategories');
+
   return (
     <section className="section">
       {/* 1. My Approach */}
       <div className="approach-section" id="approach">
-        <p className="section-label">My Approach</p>
+        <p className="section-label">{t('experience.approachLabel')}</p>
         <div className="approach-grid">
           {approachesData.map((item, idx) => {
             const Icon = item.icon;
+            const tr = translatedApproaches?.[idx] || item;
             return (
               <div key={idx} className="approach-card">
                 <div className="approach-icon-wrap">
                   <Icon className="approach-icon" />
                 </div>
-                <h3 className="approach-title">{item.title}</h3>
-                <p className="approach-desc">{item.desc}</p>
+                <h3 className="approach-title">{tr.title}</h3>
+                <p className="approach-desc">{tr.desc}</p>
               </div>
             );
           })}
@@ -182,11 +189,13 @@ const Experience = () => {
 
       {/* 2. My Experience */}
       <div id="experience" style={{ scrollMarginTop: '80px' }}>
-        <p className="section-label">My Experience</p>
+        <p className="section-label">{t('experience.experienceLabel')}</p>
 
         {/* Vertical Timeline */}
         <div className="experience-timeline">
-        {experiencesData.map((exp, idx) => (
+        {experiencesData.map((exp, idx) => {
+          const trExp = translatedExperiences?.[exp.id] || exp;
+          return (
           <div key={exp.id} className="timeline-entry" style={{ '--accent-color': exp.accentColor, '--anim-order': idx }}>
             {/* Node Indicator */}
             <div className="timeline-marker">
@@ -200,18 +209,18 @@ const Experience = () => {
             <div className="timeline-card">
               <div className="timeline-header">
                 <div className="company-logo">
-                  <img src="/cognizant-icon.svg" alt={`${exp.company} logo`} className="company-logo-img" width="32" height="32" loading="lazy" />
+                  <img src="/cognizant-icon.svg" alt={`${trExp.company} logo`} className="company-logo-img" width="32" height="32" loading="lazy" />
                 </div>
                 <div className="timeline-header-text">
                   <h3 className="timeline-title">
-                    {exp.role} <span className="timeline-company" style={{ color: exp.accentColor }}>@ {exp.company}</span>
+                    {trExp.role} <span className="timeline-company" style={{ color: exp.accentColor }}>@ {trExp.company}</span>
                   </h3>
-                  <div className="timeline-period">{exp.period}</div>
+                  <div className="timeline-period">{trExp.period}</div>
                 </div>
               </div>
 
               {/* Summary Description (matching reference portfolio) */}
-              <p className="timeline-description">{exp.description}</p>
+              <p className="timeline-description">{trExp.description}</p>
 
               {/* Technologies Tags */}
               <div className="timeline-tech-tags">
@@ -227,7 +236,8 @@ const Experience = () => {
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
         </div>
       </div>
 
@@ -235,13 +245,13 @@ const Experience = () => {
 
       {/* 3. Technologies & Skills (Clean 3-column layout without radio filter) */}
       <div className="skills-section-block">
-        <p className="section-label">My Skills</p>
+        <p className="section-label">{t('experience.skillsLabel')}</p>
 
         {/* 3-Column Grid */}
         <div className="skills-grid-container">
           {skillCategoriesData.map((cat) => (
             <div key={cat.id} className="skill-category-card">
-              <h4 className="skill-category-title">{cat.category}</h4>
+              <h4 className="skill-category-title">{translatedSkillCats?.[cat.id] || cat.category}</h4>
               <div className="skill-pills-wrap">
                 {cat.skills.map((s) => {
                   const Icon = s.icon;

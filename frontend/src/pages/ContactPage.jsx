@@ -2,12 +2,14 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { FaEnvelope, FaLinkedin } from 'react-icons/fa';
 import confetti from 'canvas-confetti';
 import emailjs from '@emailjs/browser';
+import { useLanguage } from '../context/LanguageContext';
 import './ContactPage.css';
 
 const EMAIL_ADDRESS = 'abhimanyuvishwakarma9228@gmail.com';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/mrabhimanyu/';
 
 const ContactPage = ({ onNavigate }) => {
+  const { t } = useLanguage();
   const formRef = useRef(null);
 
   const [formData, setFormData] = useState({
@@ -140,15 +142,15 @@ const ContactPage = ({ onNavigate }) => {
       <div className="contact-page-container">
         {/* Header */}
         <div className="contact-page-header">
-          <h1 className="contact-page-title">Contact</h1>
+          <h1 className="contact-page-title">{t('contactPage.title')}</h1>
         </div>
 
         {/* 2-Column Content */}
         <div className="contact-page-content">
           {/* Left: Let's Connect Card */}
           <div className="contact-info-card">
-            <h3>Let's Connect</h3>
-            <p>Feel free to reach out for collaborations or just to say hi!</p>
+            <h3>{t('contactPage.letsConnect')}</h3>
+            <p>{t('contactPage.reachOut')}</p>
 
             <div className="contact-details-block">
               <div className="contact-item-row">
@@ -164,7 +166,7 @@ const ContactPage = ({ onNavigate }) => {
                 aria-label="Send an email"
               >
                 <FaEnvelope />
-                <span>Email</span>
+                <span>{t('contactPage.emailBtn')}</span>
               </a>
               <a
                 href={LINKEDIN_URL}
@@ -174,7 +176,7 @@ const ContactPage = ({ onNavigate }) => {
                 aria-label="Visit LinkedIn Profile"
               >
                 <FaLinkedin />
-                <span>LinkedIn</span>
+                <span>{t('contactPage.linkedinBtn')}</span>
               </a>
             </div>
           </div>
@@ -183,7 +185,7 @@ const ContactPage = ({ onNavigate }) => {
           <div className="contact-form-card">
             <form className="contact-form-inner" onSubmit={handleSubmit} ref={formRef}>
               <div className="contact-form-group">
-                <label htmlFor="contact-name">Name</label>
+                <label htmlFor="contact-name">{t('contactPage.nameLabel')}</label>
                 <input
                   type="text"
                   id="contact-name"
@@ -191,13 +193,13 @@ const ContactPage = ({ onNavigate }) => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  placeholder="Your name"
+                  placeholder={t('contactPage.namePlaceholder')}
                   disabled={timerActive}
                 />
               </div>
 
               <div className="contact-form-group">
-                <label htmlFor="contact-email">Email</label>
+                <label htmlFor="contact-email">{t('contactPage.emailLabel')}</label>
                 <input
                   type="email"
                   id="contact-email"
@@ -205,13 +207,13 @@ const ContactPage = ({ onNavigate }) => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  placeholder="Your email"
+                  placeholder={t('contactPage.emailPlaceholder')}
                   disabled={timerActive}
                 />
               </div>
 
               <div className="contact-form-group">
-                <label htmlFor="contact-subject">Subject</label>
+                <label htmlFor="contact-subject">{t('contactPage.subjectLabel')}</label>
                 <input
                   type="text"
                   id="contact-subject"
@@ -219,13 +221,13 @@ const ContactPage = ({ onNavigate }) => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  placeholder="Subject"
+                  placeholder={t('contactPage.subjectPlaceholder')}
                   disabled={timerActive}
                 />
               </div>
 
               <div className="contact-form-group">
-                <label htmlFor="contact-message">Message</label>
+                <label htmlFor="contact-message">{t('contactPage.messageLabel')}</label>
                 <div className="contact-textarea-wrapper">
                   <textarea
                     id="contact-message"
@@ -233,7 +235,7 @@ const ContactPage = ({ onNavigate }) => {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    placeholder="Your message"
+                    placeholder={t('contactPage.messagePlaceholder')}
                     rows="6"
                     maxLength="500"
                     disabled={timerActive}
@@ -253,7 +255,7 @@ const ContactPage = ({ onNavigate }) => {
                   disabled={timerActive}
                 />
                 <span>
-                  I agree that my details are processed to answer my request, as described in the{' '}
+                  {t('contactPage.consentPrefix')}
                   <a
                     href="#privacy-policy"
                     onClick={(e) => {
@@ -266,7 +268,7 @@ const ContactPage = ({ onNavigate }) => {
                       }
                     }}
                   >
-                    privacy policy
+                    {t('contactPage.privacyPolicyLink')}
                   </a>
                   .
                 </span>
@@ -275,7 +277,7 @@ const ContactPage = ({ onNavigate }) => {
               {timerActive ? (
                 <div className="contact-status-box warn">
                   <p className="contact-rate-limit-msg">
-                    Please wait {formatTime(timeUntilNextMessage)} before sending another message.
+                    {t('contactPage.rateLimitWait').replace('{time}', formatTime(timeUntilNextMessage))}
                   </p>
                 </div>
               ) : (
@@ -284,23 +286,23 @@ const ContactPage = ({ onNavigate }) => {
                   className="contact-submit-btn"
                   disabled={isSubmitting || timerActive || !consent}
                 >
-                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                  {isSubmitting ? t('contactPage.sending') : t('contactPage.sendBtn')}
                 </button>
               )}
 
               {submitStatus === 'success' && (
                 <div className="contact-status-box success">
-                  ✓ Thank you! Your message has been sent successfully.
+                  {t('contactPage.successMsg')}
                 </div>
               )}
               {submitStatus === 'error' && (
                 <div className="contact-status-box error">
-                  ✕ An error occurred while sending. Please email directly at {EMAIL_ADDRESS}.
+                  {t('contactPage.errorMsg').replace('{email}', EMAIL_ADDRESS)}
                 </div>
               )}
               {submitStatus === 'rate-limited' && (
                 <div className="contact-status-box warn">
-                  ⚠ Rate limit reached. Please wait before submitting another message.
+                  {t('contactPage.rateLimitMsg')}
                 </div>
               )}
             </form>

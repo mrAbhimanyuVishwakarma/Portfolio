@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 const ProjectCarousel = ({ images, title, link }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -68,6 +69,8 @@ const getProjectImages = (folderName) => {
 };
 
 const Projects = () => {
+  const { t } = useLanguage();
+  const translatedItems = t('projects.items');
   const [repos, setRepos] = useState([
     {
       title: "AxeDrobe",
@@ -216,7 +219,7 @@ const Projects = () => {
 
   return (
     <section className="section" id="work">
-      <p className="section-label">My Work</p>
+      <p className="section-label">{t('projects.sectionLabel')}</p>
       <div className="projects-grid">
         {repos.map((repo, idx) => (
           <div
@@ -230,11 +233,13 @@ const Projects = () => {
               <div className="project-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                 <p className="project-title" style={{ margin: 0 }}>{repo.title}</p>
                 <div className="project-badges">
-                  <span className={`project-badge ${repo.visibility === 'Public' ? 'public' : 'private'} repo-visibility-badge`}>{repo.visibility}</span>
+                  <span className={`project-badge ${repo.visibility === 'Public' ? 'public' : 'private'} repo-visibility-badge`}>
+                    {repo.visibility === 'Public' ? t('projects.public') : t('projects.private')}
+                  </span>
                 </div>
               </div>
               <ul className="project-desc" style={{ listStyleType: 'disc', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {repo.desc.map((point, i) => (
+                {(translatedItems?.[repo.title] || repo.desc).map((point, i) => (
                   <li key={i}>{point}</li>
                 ))}
               </ul>
@@ -243,17 +248,17 @@ const Projects = () => {
               </div>
               <div style={{ display: 'flex', gap: '1rem', marginTop: 'auto', paddingTop: '8px' }}>
                 {repo.liveUrl && (
-                  <a href={repo.liveUrl} target="_blank" rel="noopener noreferrer" className="project-action" style={{ marginTop: 0, paddingTop: 0, textDecoration: 'none' }}>Live →</a>
+                  <a href={repo.liveUrl} target="_blank" rel="noopener noreferrer" className="project-action" style={{ marginTop: 0, paddingTop: 0, textDecoration: 'none' }}>{t('projects.live')}</a>
                 )}
                 {repo.downloadUrl && (
-                  <a href={repo.downloadUrl} target="_blank" rel="noopener noreferrer" className="project-action" style={{ marginTop: 0, paddingTop: 0, textDecoration: 'none' }}>Download →</a>
+                  <a href={repo.downloadUrl} target="_blank" rel="noopener noreferrer" className="project-action" style={{ marginTop: 0, paddingTop: 0, textDecoration: 'none' }}>{t('projects.download')}</a>
                 )}
                 {repo.url ? (
                   <a href={repo.url} target="_blank" rel="noopener noreferrer" className="project-action" style={{ marginTop: 0, paddingTop: 0, textDecoration: 'none' }}>
-                    {repo.visibility === 'Private' ? 'Private GitHub →' : 'GitHub →'}
+                    {repo.visibility === 'Private' ? t('projects.privateGithub') : t('projects.github')}
                   </a>
                 ) : (
-                  <span className="project-action" style={{ marginTop: 0, paddingTop: 0 }}>Private GitHub</span>
+                  <span className="project-action" style={{ marginTop: 0, paddingTop: 0 }}>{t('projects.privateGithubStatic')}</span>
                 )}
               </div>
             </div>
@@ -272,12 +277,12 @@ const Projects = () => {
               </svg>
             </div>
             <div className="more-projects-text-group">
-              <span className="more-projects-title">See more projects from me</span>
-              <span className="more-projects-subtitle">Explore repositories, open-source utilities & experiments on GitHub</span>
+              <span className="more-projects-title">{t('projects.moreTitle')}</span>
+              <span className="more-projects-subtitle">{t('projects.moreSubtitle')}</span>
             </div>
           </div>
           <div className="more-projects-action">
-            <span>Explore on GitHub</span>
+            <span>{t('projects.moreAction')}</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>

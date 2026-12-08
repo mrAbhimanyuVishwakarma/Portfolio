@@ -1,7 +1,32 @@
+import { useState, useRef, useEffect } from 'react';
 import { FaLinkedinIn, FaGithub, FaXTwitter, FaInstagram, FaEnvelope } from 'react-icons/fa6';
+import { useLanguage } from '../context/LanguageContext';
 import './Footer.css';
 
 const Footer = ({ onNavigate, openLegalModal }) => {
+  const { language, setLanguage, t, languages } = useLanguage();
+  const [isLangOpen, setIsLangOpen] = useState(false);
+  const langWrapperRef = useRef(null);
+
+  useEffect(() => {
+    if (!isLangOpen) return;
+    const handleOutside = (e) => {
+      if (langWrapperRef.current && !langWrapperRef.current.contains(e.target)) {
+        setIsLangOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setIsLangOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [isLangOpen]);
   const handleNav = (page, targetId) => (e) => {
     e.preventDefault();
     if (onNavigate) {
@@ -30,7 +55,7 @@ const Footer = ({ onNavigate, openLegalModal }) => {
             >
               Abhimanyu Vishwakarma
             </h2>
-            <p className="footer-subtitle">Building scalable systems and digital solutions</p>
+            <p className="footer-subtitle">{t('footer.subtitle')}</p>
           </div>
 
           <nav className="footer-nav" aria-label="Footer Navigation">
@@ -38,31 +63,31 @@ const Footer = ({ onNavigate, openLegalModal }) => {
               href="#about" 
               onClick={handleNav('home', 'about')}
             >
-              About
+              {t('nav.about')}
             </a>
             <a 
               href="#experience" 
               onClick={handleNav('home', 'experience')}
             >
-              Experience
+              {t('nav.experience')}
             </a>
             <a 
               href="#work" 
               onClick={handleNav('home', 'work')}
             >
-              Projects
+              {t('nav.projects')}
             </a>
             <a 
               href="#arcade" 
               onClick={handleNav('arcade')}
             >
-              Arcade
+              {t('nav.arcade')}
             </a>
             <a 
               href="#contact" 
               onClick={handleNav('contact')}
             >
-              Contact
+              {t('nav.contact')}
             </a>
           </nav>
 
@@ -119,7 +144,7 @@ const Footer = ({ onNavigate, openLegalModal }) => {
         {/* Bottom Row: Copyright, Legal Links, Location */}
         <div className="footer-bottom-row">
           <div className="footer-copyright">
-            © 2026 Abhimanyu Vishwakarma. All rights reserved.
+            {t('footer.copyright')}
           </div>
 
           <div className="footer-legal-links">
@@ -129,7 +154,7 @@ const Footer = ({ onNavigate, openLegalModal }) => {
               onClick={openLegalModal}
               aria-label="Open Legal Notice modal"
             >
-              Legal Notice
+              {t('footer.legalNotice')}
             </button>
             <button
               type="button"
@@ -137,12 +162,46 @@ const Footer = ({ onNavigate, openLegalModal }) => {
               onClick={openLegalModal}
               aria-label="Open Privacy Policy modal"
             >
-              Privacy Policy
+              {t('footer.privacyPolicy')}
             </button>
+
+            <div className="footer-lang-wrapper" ref={langWrapperRef}>
+              <button
+                type="button"
+                className="footer-lang-btn"
+                onClick={() => setIsLangOpen((prev) => !prev)}
+                aria-haspopup="listbox"
+                aria-expanded={isLangOpen}
+                title={languages.find((l) => l.code === language)?.label || 'English'}
+              >
+                <span>{language}</span>
+                <span className={`footer-lang-caret ${isLangOpen ? 'open' : ''}`}>▾</span>
+              </button>
+
+              {isLangOpen && (
+                <ul className="footer-lang-dropdown" role="listbox" aria-label="Select language">
+                  {languages.map((lang) => (
+                    <li key={lang.code} role="option" aria-selected={language === lang.code}>
+                      <button
+                        type="button"
+                        className={`footer-lang-option ${language === lang.code ? 'active' : ''}`}
+                        onClick={() => {
+                          setLanguage(lang.code);
+                          setIsLangOpen(false);
+                        }}
+                      >
+                        <span className="footer-lang-code">{lang.code}</span>
+                        <span className="footer-lang-label">{lang.label}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
 
           <div className="footer-location">
-            Made in Bengaluru, India 🇮🇳
+            {t('footer.madeIn')}
           </div>
         </div>
       </div>

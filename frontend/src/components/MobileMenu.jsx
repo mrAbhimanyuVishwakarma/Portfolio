@@ -1,12 +1,33 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LuX, LuSun, LuMoon } from 'react-icons/lu';
 import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import './MobileMenu.css';
 
 const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLegalModal }) => {
   const { theme, toggleTheme } = useTheme();
+  const { language: selectedLang, setLanguage: setSelectedLang, t, languages: LANGUAGES } = useLanguage();
   const navigatingRef = useRef(false);
+  const langWrapperRef = useRef(null);
+  const [isLangOpen, setIsLangOpen] = useState(false);
+
+  // Close language dropdown when clicking outside
+
+  useEffect(() => {
+    if (!isLangOpen) return;
+    const handleOutsideClick = (e) => {
+      if (langWrapperRef.current && !langWrapperRef.current.contains(e.target)) {
+        setIsLangOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+    };
+  }, [isLangOpen]);
 
   // Freeze the page behind the menu on mobile/iOS
   useEffect(() => {
@@ -17,9 +38,11 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
     const scrollY = window.scrollY;
     document.body.classList.add('menu-open');
     document.body.style.top = `-${scrollY}px`;
+    document.documentElement.style.overflow = 'hidden';
     return () => {
       document.body.classList.remove('menu-open');
       document.body.style.top = '';
+      document.documentElement.style.overflow = '';
       if (!navigatingRef.current) {
         window.scrollTo({ top: scrollY, behavior: 'instant' });
       }
@@ -36,7 +59,10 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [isMenuOpen, setIsMenuOpen]);
 
-  const closeMenu = () => setIsMenuOpen(false);
+  const closeMenu = () => {
+    setIsLangOpen(false);
+    setIsMenuOpen(false);
+  };
 
   const handleScrollTop = (e) => {
     e.preventDefault();
@@ -63,6 +89,8 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
     <div
       className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''} ${theme === 'light' ? 'light' : 'dark'}`}
       onClick={closeMenu}
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
       id="mobile-menu"
       aria-hidden={!isMenuOpen}
     >
@@ -91,33 +119,33 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
             className={currentPage === 'home' && (!window.location.hash || window.location.hash === '#' || window.location.hash === '#about') ? 'active' : ''}
             onClick={handleNavClick('home', 'about')}
           >
-            About
+            {t('nav.about')}
           </a>
           <a
             href="#experience"
             onClick={handleNavClick('home', 'experience')}
           >
-            Experience
+            {t('nav.experience')}
           </a>
           <a
             href="#work"
             onClick={handleNavClick('home', 'work')}
           >
-            Projects
+            {t('nav.projects')}
           </a>
           <a
             href="#arcade"
             className={currentPage === 'arcade' ? 'active' : ''}
             onClick={handleNavClick('arcade')}
           >
-            Arcade
+            {t('nav.arcade')}
           </a>
           <a
             href="#contact"
             className={currentPage === 'contact' ? 'active' : ''}
             onClick={handleNavClick('contact')}
           >
-            Contact
+            {t('nav.contact')}
           </a>
         </div>
 
@@ -130,12 +158,41 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
             aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
           >
             {theme === 'light' ? <LuMoon size={22} /> : <LuSun size={22} />}
-            <span>{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
+            <span>{theme === 'light' ? t('mobile.darkMode') : t('mobile.lightMode')}</span>
           </button>
 
-          <div className="mobile-lang-picker" title="English">
-            <span className="lang-flag" role="img" aria-label="English">🇬🇧</span>
-            <span className="lang-arrow">▾</span>
+          <div className="mobile-lang-wrapper" ref={langWrapperRef}>
+            <button
+              type="button"
+              className="mobile-lang-picker"
+              title={LANGUAGES.find((l) => l.code === selectedLang)?.label || 'English'}
+              aria-haspopup="listbox"
+              aria-expanded={isLangOpen}
+              onClick={() => setIsLangOpen((prev) => !prev)}
+            >
+              <span className="lang-flag">{selectedLang}</span>
+              <span className={`lang-arrow ${isLangOpen ? 'open' : ''}`}>▾</span>
+            </button>
+
+            {isMenuOpen && isLangOpen && (
+              <ul className="mobile-lang-dropdown" role="listbox" aria-label="Select language">
+                {LANGUAGES.map((lang) => (
+                  <li key={lang.code} role="option" aria-selected={selectedLang === lang.code}>
+                    <button
+                      type="button"
+                      className={`mobile-lang-option ${selectedLang === lang.code ? 'active' : ''}`}
+                      onClick={() => {
+                        setSelectedLang(lang.code);
+                        setIsLangOpen(false);
+                      }}
+                    >
+                      <span className="lang-option-code">{lang.code}</span>
+                      <span className="lang-option-label">{lang.label}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
 
@@ -167,7 +224,7 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
 
         {/* Copyright & Legal */}
         <div className="mobile-copyright-notice">
-          <p>© 2026 Abhimanyu Vishwakarma. All rights reserved.</p>
+          <p>{t('mobile.copyright')}</p>
           <div className="mobile-menu-legal">
             <button
               type="button"
@@ -177,7 +234,7 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
                 if (openLegalModal) openLegalModal();
               }}
             >
-              Privacy & Legal
+              {t('mobile.privacyLegal')}
             </button>
           </div>
         </div>

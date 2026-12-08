@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mrabhimanyu.vercel.app/sitemap.xml
+Sitemap: https://mrabhimanyu.com/sitemap.xml
