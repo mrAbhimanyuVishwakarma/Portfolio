@@ -529,15 +529,15 @@ const Arcade = ({ onNavigate }) => {
                 <span className="cabinet-icon">{currentSkin.type === 'basketball' ? '🏀' : '⚽'}</span>
                 <div>
                   <h2 className="cabinet-game-title">
-                    {currentSkin.type === 'basketball' ? 'Hoops Challenge' : 'Penalty Striker Arena'}
+                    {currentSkin.type === 'basketball' ? t('arcade.hoopsTitle') : t('arcade.strikerTitle')}
                   </h2>
                 </div>
-                <span className="cabinet-tag">Live Playable</span>
+                <span className="cabinet-tag">{t('arcade.livePlayable')}</span>
               </div>
 
               <div className="cabinet-hud-controls">
                 <div className="score-badge">
-                  <span className="score-label">{currentSkin.type === 'basketball' ? 'Swishes:' : 'Goals:'}</span>
+                  <span className="score-label">{currentSkin.type === 'basketball' ? t('arcade.swishesLabel') : t('arcade.goalsLabel')}</span>
                   <span className="score-num">{score}</span>
                 </div>
 
@@ -545,34 +545,34 @@ const Arcade = ({ onNavigate }) => {
                   type="button" 
                   className="hud-btn" 
                   onClick={resetBallPosition}
-                  title="Reset ball to kickoff spot"
-                  aria-label="Reset ball to kickoff spot"
+                  title={t('arcade.resetBall')}
+                  aria-label={t('arcade.resetBall')}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
                     <path d="M3 3v5h5"></path>
                   </svg>
-                  Reset Ball
+                  {t('arcade.resetBall')}
                 </button>
 
                 <button
                   type="button"
                   className="hud-btn switch-game-btn"
                   onClick={() => setSelectedGame('f1')}
-                  title="Switch to F1 Speed Sprint"
-                  aria-label="Switch to F1 Speed Sprint"
+                  title={t('arcade.playF1')}
+                  aria-label={t('arcade.playF1')}
                 >
-                  🏎️ Play F1 Race
+                  {t('arcade.playF1')}
                 </button>
 
                 <button
                   type="button"
                   className="hud-btn switch-game-btn"
                   onClick={() => setSelectedGame('jet')}
-                  title="Switch to Sky Strike: Fighter Jet"
-                  aria-label="Switch to Sky Strike: Fighter Jet"
+                  title={t('arcade.playJet')}
+                  aria-label={t('arcade.playJet')}
                 >
-                  ✈️ Play Fighter Jet
+                  {t('arcade.playJet')}
                 </button>
               </div>
             </div>
@@ -645,11 +645,11 @@ const Arcade = ({ onNavigate }) => {
               {/* Bottom Pitch Controls & Skin Selector */}
               <div className="pitch-bottom-bar">
                 <div className="pitch-tip-pill">
-                  <span>🎯 <strong>How to Play:</strong> Click/touch & pull back on the ball to slingshot into the goal! Double-click to switch ball.</span>
+                  <span dangerouslySetInnerHTML={{ __html: t('arcade.howToPlay') }} />
                 </div>
 
                 <div className="pitch-skins-picker">
-                  <span className="skin-picker-label">Ball:</span>
+                  <span className="skin-picker-label">{t('arcade.ballLabel')}</span>
                   {skins.map((skin, i) => (
                     <button
                       key={i}
@@ -680,7 +680,7 @@ const Arcade = ({ onNavigate }) => {
                 <div>
                   <h2 className="cabinet-game-title">F1 Speed Sprint: Super Star Car</h2>
                 </div>
-                <span className="cabinet-tag">Live Playable</span>
+                <span className="cabinet-tag">{t('arcade.livePlayable')}</span>
               </div>
 
               <div className="cabinet-hud-controls">
@@ -691,30 +691,30 @@ const Arcade = ({ onNavigate }) => {
                     setSelectedGame('football');
                     resetBallPosition();
                   }}
-                  title="Switch to Football"
-                  aria-label="Switch to Football"
+                  title={t('arcade.playFootball')}
+                  aria-label={t('arcade.playFootball')}
                 >
-                  ⚽ Play Football
+                  {t('arcade.playFootball')}
                 </button>
 
                 <button
                   type="button"
                   className="hud-btn switch-game-btn"
                   onClick={() => setSelectedGame('jet')}
-                  title="Switch to Sky Strike: Fighter Jet"
-                  aria-label="Switch to Sky Strike: Fighter Jet"
+                  title={t('arcade.playJet')}
+                  aria-label={t('arcade.playJet')}
                 >
-                  ✈️ Play Fighter Jet
+                  {t('arcade.playJet')}
                 </button>
 
                 <button
                   type="button"
                   className="hud-btn"
                   onClick={() => setIsGameSelectorOpen(true)}
-                  title="Select Game Modal"
-                  aria-label="Open Game Menu"
+                  title={t('arcade.gameMenu')}
+                  aria-label={t('arcade.gameMenu')}
                 >
-                  🕹️ Game Menu
+                  {t('arcade.gameMenu')}
                 </button>
               </div>
             </div>
@@ -729,9 +729,9 @@ const Arcade = ({ onNavigate }) => {
               <div className="cabinet-title-box">
                 <span className="cabinet-icon">✈️</span>
                 <div>
-                  <h2 className="cabinet-game-title">Sky Strike: Fighter Jet</h2>
+                  <h2 className="cabinet-game-title">{t('arcade.jetTitle')}</h2>
                 </div>
-                <span className="cabinet-tag">Live Playable</span>
+                <span className="cabinet-tag">{t('arcade.livePlayable')}</span>
               </div>
 
               <div className="cabinet-hud-controls">
@@ -742,30 +742,30 @@ const Arcade = ({ onNavigate }) => {
                     setSelectedGame('football');
                     resetBallPosition();
                   }}
-                  title="Switch to Football"
-                  aria-label="Switch to Football"
+                  title={t('arcade.playFootball')}
+                  aria-label={t('arcade.playFootball')}
                 >
-                  ⚽ Play Football
+                  {t('arcade.playFootball')}
                 </button>
 
                 <button
                   type="button"
                   className="hud-btn switch-game-btn"
                   onClick={() => setSelectedGame('f1')}
-                  title="Switch to F1 Speed Sprint"
-                  aria-label="Switch to F1 Speed Sprint"
+                  title={t('arcade.playF1')}
+                  aria-label={t('arcade.playF1')}
                 >
-                  🏎️ Play F1 Race
+                  {t('arcade.playF1')}
                 </button>
 
                 <button
                   type="button"
                   className="hud-btn"
                   onClick={() => setIsGameSelectorOpen(true)}
-                  title="Select Game Modal"
-                  aria-label="Open Game Menu"
+                  title={t('arcade.gameMenu')}
+                  aria-label={t('arcade.gameMenu')}
                 >
-                  🕹️ Game Menu
+                  {t('arcade.gameMenu')}
                 </button>
               </div>
             </div>
@@ -783,8 +783,8 @@ const Arcade = ({ onNavigate }) => {
       ==================================================== */}
       <section className="pipeline-section">
         <div className="pipeline-header">
-          <span className="pipeline-tag">Featured Games</span>
-          <h2 className="pipeline-title">Playable Arcade Library</h2>
+          <span className="pipeline-tag">{t('arcade.featuredGames')}</span>
+          <h2 className="pipeline-title">{t('arcade.libraryTitle')}</h2>
         </div>
 
         <div className="pipeline-grid">
@@ -792,11 +792,11 @@ const Arcade = ({ onNavigate }) => {
             <div>
               <div className="pipeline-card-top">
                 <span className="pipeline-card-icon">🏎️</span>
-                <span className="modal-status-badge status-live">Live Playable</span>
+                <span className="modal-status-badge status-live">{t('arcade.livePlayable')}</span>
               </div>
               <h3 className="pipeline-card-title">F1 Speed Sprint: Super Star Car</h3>
               <p className="pipeline-card-desc">
-                High-speed 3D Grand Prix racer with realistic banked curves, 7 AI rival cars, DRS Nitro, and synthesized V10 engine roar.
+                {t('arcade.f1PipelineDesc')}
               </p>
             </div>
             <div className="pipeline-tags">
@@ -811,11 +811,11 @@ const Arcade = ({ onNavigate }) => {
             <div>
               <div className="pipeline-card-top">
                 <span className="pipeline-card-icon">✈️</span>
-                <span className="modal-status-badge status-live">Live Playable</span>
+                <span className="modal-status-badge status-live">{t('arcade.livePlayable')}</span>
               </div>
-              <h3 className="pipeline-card-title">Sky Strike: Fighter Jet</h3>
+              <h3 className="pipeline-card-title">{t('arcade.jetTitle')}</h3>
               <p className="pipeline-card-desc">
-                Supersonic aerial combat shooter with enemy squadrons, plasma upgrades, synthesized audio, and ace boss battles!
+                {t('arcade.jetPipelineDesc')}
               </p>
             </div>
             <div className="pipeline-tags">

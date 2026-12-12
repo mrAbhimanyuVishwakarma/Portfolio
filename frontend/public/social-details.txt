@@ -1,0 +1,32 @@
+# Social & Contact Details
+# Update any link or username below and let me know to sync it across the portfolio.
+
+[Mail]
+Label: Email
+Handle: abhimanyuvishwakarma9228@gmail.com
+URL: mailto:abhimanyuvishwakarma9228@gmail.com
+
+[Twitter]
+Label: Twitter
+Handle: @mrAbhimanyu07
+URL: https://x.com/mrAbhimanyu07
+
+[Instagram]
+Label: Instagram
+Handle: @mrabhimanyu
+URL: https://instagram.com/
+
+[YouTube]
+Label: YouTube
+Handle: @mrAbhimanyuVishwakarma
+URL: https://www.youtube.com/@mrAbhimanyuVishwakarma
+
+[GitHub]
+Label: GitHub
+Handle: mrAbhimanyuVishwakarma
+URL: https://github.com/mrAbhimanyuVishwakarma
+
+[LinkedIn]
+Label: LinkedIn
+Handle: in/mrabhimanyu
+URL: https://www.linkedin.com/in/mrabhimanyu/

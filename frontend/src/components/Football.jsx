@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import './Football.css';
 
 // Dynamically load all skin images from the Mini Game folders
@@ -11,6 +12,7 @@ const skins = [
 ];
 
 const Football = () => {
+  const { t } = useLanguage();
   const wrapperRef = useRef(null);
   const ballRef = useRef(null);
   const positionRef = useRef({ x: 0, y: 0 });
@@ -302,7 +304,7 @@ const Football = () => {
       
       {isGoal && (
         <div className="goal-celebration">
-          <span className="goal-celebration-title">{skins[skinIndex].type === 'basketball' ? 'SWISH!!' : 'GOAL!!'}</span>
+          <span className="goal-celebration-title">{skins[skinIndex].type === 'basketball' ? t('football.swish') : t('football.goal')}</span>
         </div>
       )}
 
@@ -316,7 +318,7 @@ const Football = () => {
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onContextMenu={(e) => e.preventDefault()}
-          title="Double-click to change skin! Hold to shoot!"
+          title={t('football.tooltip')}
           style={{ touchAction: 'none', userSelect: 'none', WebkitTouchCallout: 'none' }}
         >
           <img 

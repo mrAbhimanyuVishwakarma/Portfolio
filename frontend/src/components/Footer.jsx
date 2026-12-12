@@ -61,19 +61,19 @@ const Footer = ({ onNavigate, openLegalModal }) => {
           <nav className="footer-nav" aria-label="Footer Navigation">
             <a 
               href="#about" 
-              onClick={handleNav('home', 'about')}
+              onClick={handleNav('about', 'about')}
             >
               {t('nav.about')}
             </a>
             <a 
               href="#experience" 
-              onClick={handleNav('home', 'experience')}
+              onClick={handleNav('about', 'experience')}
             >
               {t('nav.experience')}
             </a>
             <a 
               href="#work" 
-              onClick={handleNav('home', 'work')}
+              onClick={handleNav('about', 'work')}
             >
               {t('nav.projects')}
             </a>
