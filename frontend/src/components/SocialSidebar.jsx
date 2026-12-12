@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 const SocialSidebar = () => {
+  const { t } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(true);
   const [isCloudVisible, setIsCloudVisible] = useState(true);
   const cycleTimeoutRef = useRef(null);
@@ -114,14 +116,14 @@ const SocialSidebar = () => {
           >
             <span className="cloud-icon" aria-hidden="true">☁️</span>
             <span className="cloud-text">
-              {isPlaying ? "Click to pause BG video" : "Click to play BG video"}
+              {isPlaying ? t('sidebar.pauseBgVideo') : t('sidebar.playBgVideo')}
             </span>
           </div>
           <button 
             className="video-toggle-btn" 
             onClick={toggleVideo} 
             aria-pressed={isPlaying}
-            aria-label={isPlaying ? "Pause background video" : "Play background video"}
+            aria-label={isPlaying ? t('sidebar.pauseAria') : t('sidebar.playAria')}
           >
             {isPlaying ? (
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>

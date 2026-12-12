@@ -1,6 +1,6 @@
 # Abhimanyu Vishwakarma — Portfolio
 
-> **Software Development Engineer & Systems Builder.** Based in Bengaluru, India 🇮🇳
+> **Software Engineer & Systems Builder.** Based in Bengaluru, India 🇮🇳
 
 The personal portfolio of **Abhimanyu Vishwakarma**, showcasing full-stack systems, event-driven microservices, high-performance desktop utilities, and interactive web applications.
 

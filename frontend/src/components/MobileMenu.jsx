@@ -116,20 +116,20 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
         <div className="mobile-menu-links">
           <a
             href="#about"
-            className={currentPage === 'home' && (!window.location.hash || window.location.hash === '#' || window.location.hash === '#about') ? 'active' : ''}
-            onClick={handleNavClick('home', 'about')}
+            className={currentPage === 'about' && (!window.location.hash || window.location.hash === '#about') ? 'active' : ''}
+            onClick={handleNavClick('about', 'about')}
           >
             {t('nav.about')}
           </a>
           <a
             href="#experience"
-            onClick={handleNavClick('home', 'experience')}
+            onClick={handleNavClick('about', 'experience')}
           >
             {t('nav.experience')}
           </a>
           <a
             href="#work"
-            onClick={handleNavClick('home', 'work')}
+            onClick={handleNavClick('about', 'work')}
           >
             {t('nav.projects')}
           </a>

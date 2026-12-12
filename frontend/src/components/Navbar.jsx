@@ -26,9 +26,10 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
         <li>
           <a 
             href="#about" 
+            className={currentPage === 'about' ? 'active' : ''}
             onClick={(e) => {
               e.preventDefault();
-              if (onNavigate) onNavigate('home', 'about');
+              if (onNavigate) onNavigate('about', 'about');
             }}
           >
             {t('nav.about')}
@@ -39,7 +40,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
             href="#experience" 
             onClick={(e) => {
               e.preventDefault();
-              if (onNavigate) onNavigate('home', 'experience');
+              if (onNavigate) onNavigate('about', 'experience');
             }}
           >
             {t('nav.experience')}
@@ -50,7 +51,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
             href="#work" 
             onClick={(e) => {
               e.preventDefault();
-              if (onNavigate) onNavigate('home', 'work');
+              if (onNavigate) onNavigate('about', 'work');
             }}
           >
             {t('nav.projects')}

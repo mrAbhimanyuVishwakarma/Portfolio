@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTheme } from './context/ThemeContext';
 import './index.css';
 import Navbar from './components/Navbar';
+import HomePage from './components/HomePage';
 import MobileMenu from './components/MobileMenu';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
@@ -38,6 +39,13 @@ function App() {
       }
       if (window.location.hash === '#arcade') return 'arcade';
       if (window.location.hash === '#contact') return 'contact';
+      if (
+        window.location.hash === '#about' ||
+        window.location.hash === '#experience' ||
+        window.location.hash === '#work'
+      ) {
+        return 'about';
+      }
     }
     return 'home';
   });
@@ -90,48 +98,58 @@ function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
+    } else if (
+      page === 'about' ||
+      targetId === 'about' ||
+      targetId === 'work' ||
+      targetId === 'experience'
+    ) {
+      const wasAbout = currentPage === 'about';
+      const resolvedTarget = targetId || 'about';
+      setCurrentPage('about');
+      const nextHash = `#${resolvedTarget}`;
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash);
+      }
+      const scrollToTarget = () => {
+        lenisRef.current?.resize();
+        const targetElement = document.getElementById(resolvedTarget);
+        if (targetElement) {
+          const navbarHeight = document.querySelector('nav:not(.footer-nav)')?.offsetHeight || 62;
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(targetElement, { offset: -navbarHeight, duration: 1.0 });
+          } else {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+        } else if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { duration: 0.9 });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+      if (wasAbout) {
+        requestAnimationFrame(scrollToTarget);
+      } else {
+        setTimeout(scrollToTarget, 60);
+      }
     } else {
       const wasHome = currentPage === 'home';
       setCurrentPage('home');
-      if (targetId === 'top' || !targetId) {
-        if (window.location.hash && window.location.hash !== '') {
-          window.history.pushState(null, '', window.location.pathname);
-        }
-        const scrollTopSmooth = () => {
-          lenisRef.current?.resize();
-          if (lenisRef.current) {
-            lenisRef.current.scrollTo(0, { duration: 0.9 });
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        };
-        if (wasHome) {
-          requestAnimationFrame(scrollTopSmooth);
+      if (window.location.hash && window.location.hash !== '') {
+        window.history.pushState(null, '', window.location.pathname);
+      }
+      const scrollTopSmooth = () => {
+        lenisRef.current?.resize();
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { duration: 0.9 });
         } else {
-          setTimeout(scrollTopSmooth, 60);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-      } else if (targetId === 'about' || targetId === 'work' || targetId === 'experience') {
-        const nextHash = `#${targetId}`;
-        if (window.location.hash !== nextHash) {
-          window.history.pushState(null, '', nextHash);
-        }
-        const scrollToTarget = () => {
-          lenisRef.current?.resize();
-          const targetElement = document.getElementById(targetId);
-          if (targetElement) {
-            const navbarHeight = document.querySelector('nav:not(.footer-nav)')?.offsetHeight || 62;
-            if (lenisRef.current) {
-              lenisRef.current.scrollTo(targetElement, { offset: -navbarHeight, duration: 1.0 });
-            } else {
-              targetElement.scrollIntoView({ behavior: 'smooth' });
-            }
-          }
-        };
-        if (wasHome) {
-          requestAnimationFrame(scrollToTarget);
-        } else {
-          setTimeout(scrollToTarget, 60);
-        }
+      };
+      if (wasHome) {
+        requestAnimationFrame(scrollTopSmooth);
+      } else {
+        setTimeout(scrollTopSmooth, 60);
       }
     }
   }, [currentPage]);
@@ -139,7 +157,13 @@ function App() {
   const handleNavigateRef = useRef(handleNavigate);
 
   useEffect(() => {
-    if (currentPage !== 'home') {
+    if (currentPage !== 'about') {
+      document.querySelectorAll('.nav-links a').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (href === '#about' || href === '#experience' || href === '#work') {
+          link.classList.remove('active');
+        }
+      });
       requestAnimationFrame(() => lenisRef.current?.resize());
       return;
     }
@@ -233,7 +257,7 @@ function App() {
     rafId = requestAnimationFrame(raf);
 
     // Dynamic SEO Metadata Injection
-    document.title = "Abhimanyu Vishwakarma — Software Development Engineer & Systems Builder";
+    document.title = "Abhimanyu Vishwakarma — Software Engineer & Systems Builder";
 
     // Scroll to Top & Autohide Navbar Logic using Lenis hook
     let navElement = document.querySelector('nav:not(.footer-nav)');
@@ -350,24 +374,24 @@ function App() {
           if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.5 });
           else window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+      } else if (hash === '#about' || hash === '#experience' || hash === '#work') {
+        setCurrentPage('about');
+        const targetId = hash.substring(1);
+        setTimeout(() => {
+          lenisRef.current?.resize();
+          const el = document.getElementById(targetId);
+          if (el) {
+            const offset = document.querySelector('nav:not(.footer-nav)')?.offsetHeight || 62;
+            if (lenisRef.current) lenisRef.current.scrollTo(el, { offset: -offset, duration: 1.0 });
+            else el.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 80);
       } else {
         setCurrentPage('home');
         requestAnimationFrame(() => {
           lenisRef.current?.resize();
-          if (hash === '#about' || hash === '#' || hash === '') {
-            if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.8 });
-            else window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (hash === '#experience' || hash === '#work') {
-            const targetId = hash.substring(1);
-            setTimeout(() => {
-              const el = document.getElementById(targetId);
-              if (el) {
-                const offset = document.querySelector('nav')?.offsetHeight || 62;
-                if (lenisRef.current) lenisRef.current.scrollTo(el, { offset: -offset, duration: 1.0 });
-                else el.scrollIntoView({ behavior: 'smooth' });
-              }
-            }, 80);
-          }
+          if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.8 });
+          else window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
     };
@@ -560,6 +584,8 @@ function App() {
       <SocialSidebar />
       
       {currentPage === 'home' ? (
+        <HomePage onNavigate={handleNavigate} />
+      ) : currentPage === 'about' ? (
         <>
           <div className="divider"><hr /></div>
           <Contact onNavigate={handleNavigate} openLegalModal={() => setIsLegalModalOpen(true)} />
