@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { FaGithub } from 'react-icons/fa';
+import { LuDownload, LuGlobe, LuTerminal } from 'react-icons/lu';
 import { useLanguage } from '../context/LanguageContext';
 
 const ProjectCarousel = ({ images, title, link }) => {
@@ -68,12 +70,56 @@ const getProjectImages = (folderName) => {
   return images.sort();
 };
 
-const Projects = () => {
+const Projects = ({ initialCategory = 'all' }) => {
   const { t } = useLanguage();
   const translatedItems = t('projects.items');
-  const [repos, setRepos] = useState([
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const [repos] = useState([
+    {
+      title: "TCO Automation",
+      category: "professional",
+      period: "Jun 2026 – Aug 2026",
+      company: "Cognizant",
+      desc: [
+        "Built a PowerShell-based automation tool to streamline production verification testing workflows across multiple environments by reading workbook-driven test inputs, routing requests, caching reusable artifacts, comparing responses, and generating structured output for analysis and reporting.",
+        "Designed a desktop UI for test execution and integrated modules for configuration management, payload inspection, artifact generation, logging, and mail draft preparation for production releases, saving 55% work time overall."
+      ],
+      url: null,
+      liveUrl: null,
+      tech: ["PowerShell", "Python", "Desktop UI", "API Testing"],
+      images: []
+    },
+    {
+      title: "BRM Forms Automation Tool",
+      category: "professional",
+      period: "Feb 2026 – May 2026",
+      company: "Cognizant",
+      desc: [
+        "Built a Python-based internal automation tool for BRM workflows that analyzes JIRA boards, suggests code, and generates test plans, XML requests, and validation artifacts from business requirements.",
+        "Improved traceability, reduced manual test preparation, and centralized positive, negative, and boundary scenario coverage through a reusable PowerShell-driven workflow, saving 35–40% work time overall."
+      ],
+      url: null,
+      liveUrl: null,
+      tech: ["Python", "Java", "PowerShell", "JIRA", "XML"],
+      images: []
+    },
+    {
+      title: "Release Automation",
+      category: "professional",
+      period: "Jan 2026 – Mar 2026",
+      company: "Cognizant",
+      desc: [
+        "Built a PowerShell and Python-based release automation toolkit to streamline IBM ODM rule deployment workflows, branch comparison, deployment validation, and troubleshooting across Decision Center and RES environments.",
+        "Reduced manual release effort by automating packaging, publish checks, deployment verification, and failure diagnostics."
+      ],
+      url: null,
+      liveUrl: null,
+      tech: ["PowerShell", "Python", "IBM ODM", "CI/CD"],
+      images: []
+    },
     {
       title: "AxeDrobe",
+      category: "personal",
       desc: [
         "Built full-stack e-commerce order management system with independent user, product, purchase, inventory, notification modules for end-to-end workflow execution.",
         "Implemented Fast APIs using Java, Spring Boot, Typescript, MySQL, JPA-Hibernate, JWT authentication, oauth login, Kafka event flow communicate, Docker setup, and API documentation.",
@@ -87,6 +133,7 @@ const Projects = () => {
     },
     {
       title: "Brownie Water Tracker",
+      category: "personal",
       desc: [
         "Built a playful cross-platform hydration tracker featuring Brownie the capybara, personalized daily goals, quick drink logging, progress history, streaks, reminders, and millilitre or fluid-ounce support.",
         "Developed an interactive mascot pool with six animated characters, optional Supabase cloud backup, and Google Play premium purchase support through RevenueCat."
@@ -100,6 +147,7 @@ const Projects = () => {
     },
     {
       title: "AxePower",
+      category: "personal",
       desc: [
         "Built a modern Windows desktop application to automatically optimize laptop power plans based on charger connection status, featuring Eco, Smart, and Beast modes.",
         "Developed using C#, WPF, and .NET 8 with a premium Fluent Dark UI. Implemented strict MVVM architecture, background auto-switching, and safe powercfg modifications."
@@ -113,6 +161,7 @@ const Projects = () => {
     },
     {
       title: "EatOne",
+      category: "personal",
       desc: [
         "Built a production-ready full-stack snack storefront with responsive product discovery, customer accounts, wishlists, persistent shopping bags, saved addresses, order history, and server-validated checkout flows.",
         "Engineered a protected owner dashboard for catalog, inventory, order, subscriber, and sales-insight management using an Express API, Supabase PostgreSQL, Vercel Functions, and Razorpay-ready payments."
@@ -125,6 +174,7 @@ const Projects = () => {
     },
     {
       title: "SmoothCam",
+      category: "personal",
       desc: [
         "Built a real-time Windows virtual camera app that enhances webcam feeds up to 60 FPS and 4K resolution using motion-estimated frame generation and GPU upscalers.",
         "Engineered with C++, DirectShow virtual camera driver, OpenCV/DirectML processing, background segmentation blur, low-light boost, noise reduction, and smart auto-framing."
@@ -138,6 +188,7 @@ const Projects = () => {
     },
     {
       title: "SyncNotes",
+      category: "personal",
       desc: [
         "Developed a lightweight Chrome browser extension and mobile companion web application for instant sticky notes and synchronized document previews across devices.",
         "Implemented zero-latency draggable floating UI, autosaving state persistence, PeerJS-powered real-time synchronization, and multi-format document preview support."
@@ -151,6 +202,8 @@ const Projects = () => {
     },
     {
       title: "AuraTube",
+      category: "personal",
+      hidden: true,
       desc: [
         "Built a full-stack video utility application using React front-end development and FastAPI layer for YouTube video and playlist workflow execution. Designed applications for handling video requests, handling status updates, file operations, and smooth frontend-backend communication.",
         "Integrated yt-dlp, FFmpeg, Google APIs, and Server-Sent Events to improve video processing, real-time progress tracking, and Google Drive upload."
@@ -163,6 +216,7 @@ const Projects = () => {
     },
     {
       title: "HouseHelp_dgp",
+      category: "personal",
       desc: [
         "Engineered a zero-latency, mobile-first web platform connecting households with background-verified domestic help (cooks, housemaids, babysitters, elderly caretakers) in Durgapur.",
         "Implemented a real-time dynamic pricing calculation engine based on municipal living indices, quick-match booking funnels, and instant WhatsApp booking dispatch."
@@ -175,68 +229,63 @@ const Projects = () => {
     }
   ]);
 
-  useEffect(() => {
-    const checkRepoVisibility = async () => {
-      const updatedRepos = await Promise.all(repos.map(async (repo) => {
-        if (repo.url && repo.url.includes('github.com')) {
-          try {
-            const cleanPathname = new URL(repo.url).pathname.replace(/\.git$/, '');
-            const urlPath = cleanPathname.split('/').filter(Boolean);
-            if (urlPath.length >= 2) {
-              const owner = urlPath[0];
-              const repoName = urlPath[1];
-              const cacheKey = 'gh_repo_vis_' + repoName;
-              
-              const cached = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(cacheKey) : null;
-              if (cached) {
-                return { ...repo, visibility: cached };
-              }
+  const categories = [
+    { id: 'all', label: t('projects.filterAll') },
+    { id: 'professional', label: t('projects.filterProfessional') },
+    { id: 'personal', label: t('projects.filterPersonal') },
+  ];
 
-              const response = await fetch(`https://api.github.com/repos/${owner}/${repoName}`);
-
-              if (response.status === 200) {
-                if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(cacheKey, 'Public');
-                return { ...repo, visibility: 'Public' };
-              } else if (response.status === 404) {
-                if (typeof sessionStorage !== 'undefined') sessionStorage.setItem(cacheKey, 'Private');
-                return { ...repo, visibility: 'Private' };
-              }
-            }
-          } catch {
-            // Silent fallback without exhausting rate limit
-          }
-        }
-        return repo;
-      }));
-
-      if (JSON.stringify(repos) !== JSON.stringify(updatedRepos)) {
-        setRepos(updatedRepos);
-      }
-    };
-    checkRepoVisibility();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const filteredRepos = repos.filter(
+    (repo) => !repo.hidden && (activeCategory === 'all' || repo.category === activeCategory)
+  );
 
   return (
-    <section className="section" id="work">
-      <p className="section-label">{t('projects.sectionLabel')}</p>
+    <section className="section is-visible projects-page-section" id="work">
+      <div className="projects-page-header">
+        <p className="section-label">{t('projects.sectionLabel')}</p>
+        <div className="projects-filter-bar" role="tablist" aria-label="Project catalog filter">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === cat.id}
+              className={`projects-filter-tab ${activeCategory === cat.id ? 'active' : ''}`}
+              onClick={() => setActiveCategory(cat.id)}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="projects-grid">
-        {repos.map((repo, idx) => (
+        {filteredRepos.length === 0 ? (
+          <div className="projects-empty-state">
+            <p>{t('projects.emptyCategory')}</p>
+          </div>
+        ) : (
+          filteredRepos.map((repo, idx) => (
           <div
             key={idx}
             className={`project-card ${!repo.url ? 'private-card' : ''}`}
           >
             <div className="project-image-container">
-              <ProjectCarousel images={repo.images} title={repo.title} link={repo.liveUrl || repo.url} />
+              {repo.images && repo.images.length > 0 ? (
+                <ProjectCarousel images={repo.images} title={repo.title} link={repo.liveUrl || repo.url} />
+              ) : (
+                <div className="project-enterprise-banner">
+                  <div className="project-enterprise-icon">
+                    <LuTerminal size={26} aria-hidden="true" />
+                  </div>
+                  <span className="project-enterprise-company">{repo.company || 'Enterprise'}</span>
+                  {repo.period && <span className="project-enterprise-period">{repo.period}</span>}
+                </div>
+              )}
             </div>
             <div className="project-content">
               <div className="project-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                 <p className="project-title" style={{ margin: 0 }}>{repo.title}</p>
-                <div className="project-badges">
-                  <span className={`project-badge ${repo.visibility === 'Public' ? 'public' : 'private'} repo-visibility-badge`}>
-                    {repo.visibility === 'Public' ? t('projects.public') : t('projects.private')}
-                  </span>
-                </div>
               </div>
               <ul className="project-desc" style={{ listStyleType: 'disc', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {(translatedItems?.[repo.title] || repo.desc).map((point, i) => (
@@ -246,24 +295,30 @@ const Projects = () => {
               <div className="project-tech">
                 {repo.tech.map((t, i) => <span key={i}>{t}</span>)}
               </div>
-              <div style={{ display: 'flex', gap: '1rem', marginTop: 'auto', paddingTop: '8px' }}>
+              <div className="project-links-row">
+                {repo.url && (
+                  <a href={repo.url} target="_blank" rel="noopener noreferrer" className="project-link-item">
+                    <FaGithub size={15} aria-hidden="true" />
+                    <span>GitHub</span>
+                  </a>
+                )}
                 {repo.liveUrl && (
-                  <a href={repo.liveUrl} target="_blank" rel="noopener noreferrer" className="project-action" style={{ marginTop: 0, paddingTop: 0, textDecoration: 'none' }}>{t('projects.live')}</a>
+                  <a href={repo.liveUrl} target="_blank" rel="noopener noreferrer" className="project-link-item">
+                    <LuGlobe size={15} aria-hidden="true" />
+                    <span>Website</span>
+                  </a>
                 )}
                 {repo.downloadUrl && (
-                  <a href={repo.downloadUrl} target="_blank" rel="noopener noreferrer" className="project-action" style={{ marginTop: 0, paddingTop: 0, textDecoration: 'none' }}>{t('projects.download')}</a>
-                )}
-                {repo.url ? (
-                  <a href={repo.url} target="_blank" rel="noopener noreferrer" className="project-action" style={{ marginTop: 0, paddingTop: 0, textDecoration: 'none' }}>
-                    {repo.visibility === 'Private' ? t('projects.privateGithub') : t('projects.github')}
+                  <a href={repo.downloadUrl} target="_blank" rel="noopener noreferrer" className="project-link-item">
+                    <LuDownload size={15} aria-hidden="true" />
+                    <span>Download</span>
                   </a>
-                ) : (
-                  <span className="project-action" style={{ marginTop: 0, paddingTop: 0 }}>{t('projects.privateGithubStatic')}</span>
                 )}
               </div>
             </div>
           </div>
-        ))}
+          ))
+        )}
         <a
           href="https://github.com/mrAbhimanyuVishwakarma?tab=repositories"
           target="_blank"

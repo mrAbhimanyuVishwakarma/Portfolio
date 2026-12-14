@@ -370,7 +370,12 @@ const Arcade = ({ onNavigate }) => {
           GAME SELECTOR POPUP MODAL (Appears on first visit or on demand)
       ==================================================== */}
       {isGameSelectorOpen && (
-        <div className="game-modal-overlay" onClick={() => setIsGameSelectorOpen(false)}>
+        <div
+          className="game-modal-overlay"
+          onClick={() => setIsGameSelectorOpen(false)}
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+        >
           <div className="game-modal-card" onClick={(e) => e.stopPropagation()}>
             <button 
               type="button" 

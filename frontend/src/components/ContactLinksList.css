@@ -1,0 +1,143 @@
+.home-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.home-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.62rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--tag-bg);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.84rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.home-contact-row:hover {
+  border-color: var(--text);
+  transform: translateX(3px);
+}
+
+html[data-theme="light"] .home-contact-row {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .home-contact-row:hover {
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.35);
+}
+
+.home-contact-row-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.home-contact-row-left svg,
+.home-contact-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.home-contact-label {
+  font-weight: 600;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+}
+
+.home-contact-sub {
+  color: var(--muted);
+  font-size: 0.72rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.home-contact-arrow {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.home-contact-list--clean {
+  gap: 0.25rem;
+}
+
+.home-contact-list--clean .home-contact-row {
+  padding: 0.55rem 0.4rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.home-contact-list--clean .home-contact-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(3px);
+}
+
+html[data-theme="light"] .home-contact-list--clean .home-contact-row {
+  background: transparent;
+}
+
+html[data-theme="light"] .home-contact-list--clean .home-contact-row:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.home-contact-list--clean .home-contact-row-left {
+  gap: 0.9rem;
+}
+
+.home-contact-mono-icon {
+  color: var(--muted);
+}
+
+.home-contact-id {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .home-contact-row {
+    padding: 0.55rem 0.68rem;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .home-contact-row-left {
+    gap: 0.45rem;
+  }
+
+  .home-contact-label {
+    font-size: 0.76rem;
+  }
+
+  .home-contact-sub {
+    font-size: 0.65rem;
+  }
+
+  .home-contact-id {
+    font-size: 0.85rem;
+  }
+}

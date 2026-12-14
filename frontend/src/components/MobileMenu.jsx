@@ -122,14 +122,9 @@ const MobileMenu = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate, openLe
             {t('nav.about')}
           </a>
           <a
-            href="#experience"
-            onClick={handleNavClick('about', 'experience')}
-          >
-            {t('nav.experience')}
-          </a>
-          <a
             href="#work"
-            onClick={handleNavClick('about', 'work')}
+            className={currentPage === 'projects' ? 'active' : ''}
+            onClick={handleNavClick('projects')}
           >
             {t('nav.projects')}
           </a>

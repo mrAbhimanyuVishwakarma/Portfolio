@@ -2392,6 +2392,7 @@ html[data-theme="dark"] .contact-item.small-bar:hover {
 
 /* Small contact bars */
 .contact-item.small-bar {
+  position: relative;
   padding: 0.75rem 1.25rem;
 }
 
@@ -2420,6 +2421,50 @@ html[data-theme="dark"] .contact-item.small-bar:hover {
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.contact-bar-stretched-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.contact-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.contact-bar-qr-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-bar-qr-btn:hover {
+  color: var(--text);
+  border-color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="light"] .contact-bar-qr-btn {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+html[data-theme="light"] .contact-bar-qr-btn:hover {
+  background: rgba(15, 23, 42, 0.08);
 }
 
 /* Ensure section labels and social sidebar text remain readable in light mode */
@@ -2638,4 +2683,160 @@ html[data-theme="light"] .project-card:has(.project-image-container a:hover) {
     max-width: 440px;
     margin: 0 auto;
   }
+}
+
+/* Projects Page Catalog Filter */
+.projects-page-section {
+  padding-top: 3.5rem;
+  min-height: calc(100vh - 180px);
+}
+
+.projects-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.projects-page-header .section-label {
+  margin-bottom: 0;
+}
+
+.projects-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.projects-filter-tab {
+  padding: 0.48rem 1.05rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.projects-filter-tab:hover {
+  color: var(--text);
+}
+
+.projects-filter-tab.active {
+  background: #ffffff;
+  color: #090b10;
+}
+
+html[data-theme="light"] .projects-filter-tab.active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.projects-empty-state {
+  grid-column: 1 / -1;
+  padding: 2.5rem 1.5rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+@media (max-width: 640px) {
+  .projects-page-section {
+    padding-top: 2.5rem;
+  }
+
+  .projects-filter-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .projects-filter-tab {
+    flex: 1;
+    padding: 0.48rem 0.6rem;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+}
+
+/* Clean icon + label project links */
+.project-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.project-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.project-link-item:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.project-enterprise-banner {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.08), rgba(12, 14, 20, 0.9));
+  color: var(--text);
+  text-align: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+html[data-theme="light"] .project-enterprise-banner {
+  background: radial-gradient(circle at top right, rgba(15, 23, 42, 0.06), rgba(241, 245, 249, 0.95));
+}
+
+.project-enterprise-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.project-enterprise-company {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.project-enterprise-period {
+  font-size: 0.78rem;
+  color: var(--muted);
 }

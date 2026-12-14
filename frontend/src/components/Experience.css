@@ -406,6 +406,49 @@ html[data-theme="light"] .timeline-description {
   gap: 0.55rem;
 }
 
+.exp-projects-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.exp-projects-link:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.timeline-client-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #E1251B;
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.timeline-client-link:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+.timeline-client-logo {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .exp-tech-tag {
   display: inline-flex;
   align-items: center;
