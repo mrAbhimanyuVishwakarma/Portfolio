@@ -1,12 +1,15 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { FaEnvelope, FaLinkedin } from 'react-icons/fa';
+import { FaEnvelope } from 'react-icons/fa';
+import { LuArrowUpRight, LuQrCode } from 'react-icons/lu';
 import confetti from 'canvas-confetti';
 import emailjs from '@emailjs/browser';
 import { useLanguage } from '../context/LanguageContext';
+import ContactLinksList from '../components/ContactLinksList';
+import QrCodeModal from '../components/QrCodeModal';
 import './ContactPage.css';
 
 const EMAIL_ADDRESS = 'abhimanyuvishwakarma9228@gmail.com';
-const LINKEDIN_URL = 'https://www.linkedin.com/in/mrabhimanyu/';
+const CONTACT_PAGE_URL = 'https://mrabhimanyu.com/#contact';
 
 const ContactPage = ({ onNavigate, openLegalModal }) => {
   const { t } = useLanguage();
@@ -19,6 +22,7 @@ const ContactPage = ({ onNavigate, openLegalModal }) => {
     message: ''
   });
   const [consent, setConsent] = useState(false);
+  const [isQrOpen, setIsQrOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | 'rate-limited' | null
   const [timeUntilNextMessage, setTimeUntilNextMessage] = useState(() => {
@@ -149,35 +153,34 @@ const ContactPage = ({ onNavigate, openLegalModal }) => {
         <div className="contact-page-content">
           {/* Left: Let's Connect Card */}
           <div className="contact-info-card">
-            <h3>{t('contactPage.letsConnect')}</h3>
+            <div className="contact-connect-heading">
+              <h3>{t('contactPage.letsConnect')}</h3>
+              <button
+                type="button"
+                className="contact-qr-trigger"
+                onClick={() => setIsQrOpen(true)}
+                aria-label={t('contactPage.qrTooltip')}
+                title={t('contactPage.qrTooltip')}
+              >
+                <LuQrCode size={18} aria-hidden="true" />
+              </button>
+            </div>
             <p>{t('contactPage.reachOut')}</p>
 
-            <div className="contact-details-block">
-              <div className="contact-item-row">
-                <FaEnvelope className="contact-item-icon" />
-                <span>{EMAIL_ADDRESS}</span>
-              </div>
-            </div>
-
-            <div className="contact-social-buttons">
+            <div className="home-contact-list home-contact-list--clean" aria-label="Contact links">
               <a
                 href={`mailto:${EMAIL_ADDRESS}`}
-                className="contact-social-btn"
-                aria-label="Send an email"
+                className="home-contact-row"
+                aria-label={`Email: ${EMAIL_ADDRESS}`}
               >
-                <FaEnvelope />
-                <span>{t('contactPage.emailBtn')}</span>
+                <div className="home-contact-row-left">
+                  <FaEnvelope className="contact-item-icon" aria-hidden="true" />
+                  <span className="home-contact-id">{EMAIL_ADDRESS}</span>
+                </div>
+                <LuArrowUpRight size={15} className="home-contact-arrow" aria-hidden="true" />
               </a>
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-social-btn"
-                aria-label="Visit LinkedIn Profile"
-              >
-                <FaLinkedin />
-                <span>{t('contactPage.linkedinBtn')}</span>
-              </a>
+
+              <ContactLinksList variant="clean" includeEmail={false} />
             </div>
           </div>
 
@@ -308,6 +311,15 @@ const ContactPage = ({ onNavigate, openLegalModal }) => {
           </div>
         </div>
       </div>
+
+      <QrCodeModal
+        isOpen={isQrOpen}
+        onClose={() => setIsQrOpen(false)}
+        title={t('contactPage.letsConnect')}
+        url={CONTACT_PAGE_URL}
+        displayUrl="mrabhimanyu.com/#contact"
+        hint={t('contactPage.qrHint')}
+      />
     </section>
   );
 };

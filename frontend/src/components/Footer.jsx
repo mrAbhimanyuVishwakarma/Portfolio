@@ -66,14 +66,8 @@ const Footer = ({ onNavigate, openLegalModal }) => {
               {t('nav.about')}
             </a>
             <a 
-              href="#experience" 
-              onClick={handleNav('about', 'experience')}
-            >
-              {t('nav.experience')}
-            </a>
-            <a 
               href="#work" 
-              onClick={handleNav('about', 'work')}
+              onClick={handleNav('projects')}
             >
               {t('nav.projects')}
             </a>
@@ -204,6 +198,68 @@ const Footer = ({ onNavigate, openLegalModal }) => {
             {t('footer.madeIn')}
           </div>
         </div>
+
+        <details className="footer-seo-details">
+          <summary className="footer-seo-summary">
+            <span>About mrabhimanyu.com</span>
+          </summary>
+          <div className="footer-seo-card">
+            <h2 className="footer-seo-title">
+              About mrabhimanyu.com — Engineering Portfolio, Automation Tools &amp; Full-Stack Software
+            </h2>
+            <p>
+              Welcome to <strong>mrabhimanyu.com</strong>, the official engineering portfolio and software showcase of
+              Abhimanyu Vishwakarma, a Platform Developer and Software Engineer based in Bengaluru, India. Designed as
+              more than a static resume, mrabhimanyu.com brings together enterprise backend architecture, internal
+              developer automation tools, cross-platform mobile applications, high-performance Windows desktop
+              utilities, full-stack web products, and interactive HTML5 browser mini-games in one fast, responsive
+              experience.
+            </p>
+            <p>
+              At its core, mrabhimanyu.com highlights hands-on software engineering across Java, Spring Boot, Apache
+              Kafka, React, Python, C++, and C# (.NET 8). In enterprise environments supporting Travelers Insurance at
+              Cognizant, Abhimanyu has progressed from Engineer to Platform Developer, building scalable backend
+              services, business rule workflows in IBM ODM, and event-driven microservices. Alongside production
+              platform development, he engineered dedicated internal automation tools—including{' '}
+              <strong>TCO Automation</strong>, <strong>BRM Forms Automation Tool</strong>, and{' '}
+              <strong>Release Automation</strong>—to eliminate repetitive manual effort across multi-environment
+              verification, JIRA-driven test plan and XML request generation, branch comparison, and deployment
+              diagnostics.
+            </p>
+            <p>
+              Beyond enterprise automation, mrabhimanyu.com serves as a live catalog for personal full-stack and
+              systems engineering tools built from the ground up. Flagship web platforms include{' '}
+              <strong>AxeDrobe</strong>, a microservices-based e-commerce order management system powered by Java,
+              Spring Boot, Kafka, MySQL, Docker, and React; <strong>EatOne</strong>, a full-stack snack storefront
+              with owner inventory dashboards, Supabase PostgreSQL, and Vercel serverless functions; and{' '}
+              <strong>HouseHelp_dgp</strong>, a mobile-first local service booking platform with dynamic pricing.
+              Each project card on mrabhimanyu.com provides direct links to source repositories, live deployments, and
+              downloadable releases so recruiters, engineers, and collaborators can inspect both architecture and real
+              working software.
+            </p>
+            <p>
+              The portfolio also showcases native desktop and mobile tools crafted for everyday performance and
+              productivity. <strong>AxePower</strong> is a Windows desktop utility built with C#, WPF, .NET 8, and
+              MVVM architecture that automatically switches laptop power plans between Eco, Smart, and Beast modes
+              based on charger status. <strong>SmoothCam</strong> leverages C++, DirectShow virtual camera drivers,
+              OpenCV, and DirectML GPU upscaling to enhance webcam streams up to 60 FPS and 4K with background blur
+              and low-light correction. For mobile and browser productivity, <strong>Brownie Water Tracker</strong>{' '}
+              delivers a cross-platform React Native and Expo hydration companion with Supabase sync, while{' '}
+              <strong>SyncNotes</strong> pairs a Chrome extension with a PeerJS real-time companion web app for instant
+              cross-device notes and document previews.
+            </p>
+            <p>
+              Every detail of mrabhimanyu.com is engineered for accessibility, speed, and global usability. Visitors
+              can switch between five languages—English, German, French, Spanish, and Japanese—toggle between dark
+              and light themes, scan instant QR codes on the Contact page to open links directly on mobile, or unwind
+              in the Interactive Arcade featuring custom HTML5 Canvas games such as Football, F1 Grand Prix, and Jet
+              Sky Strike. Whether you are a hiring manager evaluating backend Java and Spring Boot expertise, a
+              fellow developer exploring automation workflows, or a collaborator looking to build something new,
+              mrabhimanyu.com gives you a transparent, interactive view into how ideas become reliable production
+              software.
+            </p>
+          </div>
+        </details>
       </div>
     </footer>
   );

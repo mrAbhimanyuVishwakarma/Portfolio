@@ -35,6 +35,7 @@ import {
   SiIntellijidea
 } from 'react-icons/si';
 import { VscCode } from 'react-icons/vsc';
+import { LuBriefcase } from 'react-icons/lu';
 import { useLanguage } from '../context/LanguageContext';
 import './Experience.css';
 
@@ -67,6 +68,7 @@ const TECH_ICONS = {
   'MySQL': SiMysql,
   'PostgreSQL': SiPostgresql,
   'CI/CD': FaTools,
+  'IBM ODM': FaTools,
   'Maven': FaTerminal,
   'PowerShell': FaTerminal,
   'Swagger': SiSwagger,
@@ -74,6 +76,7 @@ const TECH_ICONS = {
   'Git': FaGitAlt,
   'SQL': FaDatabase,
   'Power BI': FaChartBar,
+  'Alteryx': FaChartBar,
   'Tableau': FaChartPie,
   'Excel': FaFileExcel,
   'Software Architecture': FaNetworkWired,
@@ -84,16 +87,16 @@ const experiencesData = [
     id: 'cognizant-sde',
     role: 'Platform Developer',
     company: 'Cognizant (Travelers Insurance)',
-    period: 'July 2024 – Present',
+    period: 'Jul 2025 – Present · Engineer (Jul 2024 – Jun 2025)',
     accentColor: '#0066FF',
-    description: 'Engineered and containerized enterprise Java & Spring Boot microservices with Docker and Apache Kafka for event-driven workflows, boosting migration efficiency by 30% with a <0.1% defect rate. Automated Jira intake pipelines, artifact deployments, and comprehensive API testing suites using Python & PowerShell, cutting manual operational effort by 40%. Standardized end-to-end CI/CD release validations across UAT and production environments, leading root-cause analysis (RCA) to rapidly diagnose and resolve deployment anomalies.',
+    description: 'Progressed from Engineer to Platform Developer supporting Travelers Insurance backend systems and business rule workflows. Built internal automation tools including TCO Automation, BRM Forms Automation Tool, and Release Automation to streamline multi-environment testing, JIRA-driven test generation, and IBM ODM deployments. Focused on scalable Java and Spring Boot microservices, event-driven Kafka workflows, clean API design, and reliable CI/CD releases while collaborating closely with cross-functional engineering and QA teams.',
     technologies: [
       'Java',
       'Spring Boot',
       'Kafka',
       'Python',
+      'IBM ODM',
       'REST APIs',
-      'AWS',
       'CI/CD',
       'Software Architecture'
     ]
@@ -104,12 +107,13 @@ const experiencesData = [
     company: 'Cognizant',
     period: 'January 2024 – June 2024',
     accentColor: '#0066FF',
-    description: 'Developed automated ETL workflows and optimized SQL analytical models to transform raw business data into actionable reporting. Designed and deployed interactive executive dashboards using Power BI and Tableau for real-time performance tracking and data-driven decision-making.',
+    description: 'Analyzed and transformed raw business data into actionable insights through interactive executive dashboards and automated ETL workflows. Utilized SQL, Python, Power BI, Tableau, Excel, and Alteryx to streamline reporting processes, monitor key operational metrics, and support faster data-driven decisions across stakeholder teams.',
     technologies: [
       'SQL',
       'Python',
       'Power BI',
       'Tableau',
+      'Alteryx',
       'Excel'
     ]
   }
@@ -132,13 +136,16 @@ const skillCategoriesData = [
     category: 'Backend',
     skills: [
       { name: 'Java', icon: FaJava },
+      { name: 'Python', icon: FaPython },
       { name: 'Kotlin', icon: SiKotlin },
       { name: 'Spring Boot', icon: SiSpringboot },
+      { name: 'Microservices', icon: FaNetworkWired },
       { name: 'REST API', icon: FaServer },
       { name: 'Apache Kafka', icon: SiApachekafka },
       { name: 'MySQL', icon: SiMysql },
       { name: 'MongoDB', icon: SiMongodb },
-      { name: 'PostgreSQL', icon: SiPostgresql }
+      { name: 'PostgreSQL', icon: SiPostgresql },
+      { name: 'Product Architecture', icon: FaCode }
     ]
   },
   {
@@ -147,6 +154,8 @@ const skillCategoriesData = [
     skills: [
       { name: 'Git', icon: FaGitAlt },
       { name: 'Docker', icon: FaDocker },
+      { name: 'PowerShell', icon: FaTerminal },
+      { name: 'IBM ODM', icon: FaTools },
       { name: 'Figma', icon: FaFigma },
       { name: 'VS Code', icon: VscCode },
       { name: 'IntelliJ', icon: SiIntellijidea },
@@ -157,7 +166,7 @@ const skillCategoriesData = [
   }
 ];
 
-const Experience = () => {
+const Experience = ({ onNavigate }) => {
   const { t } = useLanguage();
   const translatedApproaches = t('experience.approaches');
   const translatedExperiences = t('experience.experiences');
@@ -213,7 +222,31 @@ const Experience = () => {
                 </div>
                 <div className="timeline-header-text">
                   <h3 className="timeline-title">
-                    {trExp.role} <span className="timeline-company" style={{ color: exp.accentColor }}>@ {trExp.company}</span>
+                    {trExp.role}{' '}
+                    {exp.id === 'cognizant-sde' ? (
+                      <>
+                        <span className="timeline-company" style={{ color: exp.accentColor }}>@ Cognizant</span>{' '}
+                        <a
+                          href="https://www.travelers.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="timeline-client-link"
+                          title="Travelers Insurance"
+                        >
+                          (<img
+                            src="/travelers-umbrella.svg"
+                            alt=""
+                            className="timeline-client-logo"
+                            width="16"
+                            height="16"
+                            aria-hidden="true"
+                          />
+                          <span>Travelers Insurance</span>)
+                        </a>
+                      </>
+                    ) : (
+                      <span className="timeline-company" style={{ color: exp.accentColor }}>@ {trExp.company}</span>
+                    )}
                   </h3>
                   <div className="timeline-period">{trExp.period}</div>
                 </div>
@@ -234,6 +267,17 @@ const Experience = () => {
                   );
                 })}
               </div>
+
+              {exp.id === 'cognizant-sde' && onNavigate && (
+                <button
+                  type="button"
+                  className="exp-projects-link"
+                  onClick={() => onNavigate('projects', 'professional')}
+                >
+                  <LuBriefcase size={15} aria-hidden="true" />
+                  <span>{t('experience.professionalProjectsCta').replace(/\s*→$/, '')}</span>
+                </button>
+              )}
             </div>
           </div>
           );
@@ -266,6 +310,35 @@ const Experience = () => {
             </div>
           ))}
         </div>
+
+        <a
+          href="#work"
+          className="more-projects-bar"
+          style={{ marginTop: '2rem' }}
+          onClick={(e) => {
+            e.preventDefault();
+            if (onNavigate) onNavigate('projects');
+          }}
+        >
+          <div className="more-projects-left">
+            <div className="more-projects-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <div className="more-projects-text-group">
+              <span className="more-projects-title">{t('nav.projects')}</span>
+              <span className="more-projects-subtitle">{t('home.exploreProjDesc')}</span>
+            </div>
+          </div>
+          <div className="more-projects-action">
+            <span>{t('nav.projects')}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </div>
+        </a>
       </div>
     </section>
   );

@@ -1,11 +1,96 @@
-import { LuArrowRight, LuArrowUpRight, LuMail } from 'react-icons/lu';
+import { useEffect, useState } from 'react';
+import { FaEnvelope, FaGithub, FaInstagram, FaLinkedin, FaYoutube } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
+import { LuArrowRight } from 'react-icons/lu';
 import { useLanguage } from '../context/LanguageContext';
 import './HomePage.css';
 
 const EMAIL = 'abhimanyuvishwakarma9228@gmail.com';
 
+const SOCIAL_ICONS = [
+  {
+    key: 'github',
+    href: 'https://github.com/mrAbhimanyuVishwakarma',
+    Icon: FaGithub,
+    label: 'GitHub',
+  },
+  {
+    key: 'twitter',
+    href: 'https://x.com/mrAbhimanyu07',
+    Icon: FaXTwitter,
+    label: 'Twitter',
+  },
+  {
+    key: 'youtube',
+    href: 'https://www.youtube.com/@mrAbhimanyuVishwakarma',
+    Icon: FaYoutube,
+    label: 'YouTube',
+  },
+  {
+    key: 'instagram',
+    href: 'https://instagram.com',
+    Icon: FaInstagram,
+    label: 'Instagram',
+  },
+  {
+    key: 'linkedin',
+    href: 'https://www.linkedin.com/in/mrabhimanyu/',
+    Icon: FaLinkedin,
+    label: 'LinkedIn',
+  },
+];
+
+const TypewriterGreeting = ({ text }) => {
+  const [state, setState] = useState({ length: 0, phase: 'typing' });
+
+  useEffect(() => {
+    const delay =
+      state.phase === 'typing'
+        ? state.length < text.length
+          ? 75
+          : 5000
+        : state.length > 0
+          ? 40
+          : 450;
+
+    const timeoutId = setTimeout(() => {
+      setState((prev) => {
+        if (prev.phase === 'typing') {
+          if (prev.length < text.length) {
+            return { length: prev.length + 1, phase: 'typing' };
+          }
+          return { length: Math.max(prev.length - 1, 0), phase: 'deleting' };
+        }
+        if (prev.length > 0) {
+          return { length: prev.length - 1, phase: 'deleting' };
+        }
+        return { length: 0, phase: 'typing' };
+      });
+    }, delay);
+
+    return () => clearTimeout(timeoutId);
+  }, [state, text]);
+
+  const visible = text.slice(0, state.length);
+  const commaMatch = text.match(/,\s*|、/);
+  const breakIndex = commaMatch ? commaMatch.index + commaMatch[0].length : -1;
+  const hasSecondLine = breakIndex > 0 && visible.length > breakIndex;
+  const firstLine = hasSecondLine ? visible.slice(0, breakIndex).trimEnd() : visible;
+  const secondLine = hasSecondLine ? visible.slice(breakIndex) : '';
+
+  return (
+    <h1 className="home-greeting" aria-label={text}>
+      <span>{firstLine}</span>
+      {hasSecondLine && <br />}
+      {hasSecondLine && <span>{secondLine}</span>}
+      <span className="home-cursor" aria-hidden="true" />
+    </h1>
+  );
+};
+
 const HomePage = ({ onNavigate }) => {
   const { t } = useLanguage();
+  const fullGreeting = t('home.greeting');
 
   const copyEmail = (e) => {
     e.preventDefault();
@@ -48,182 +133,47 @@ const HomePage = ({ onNavigate }) => {
 
   return (
     <main className="home-page">
-      <div className="home-hero-grid">
-        {/* Left: General Introduction */}
-        <div className="home-intro-col">
-          <h1 className="home-greeting">{t('home.greeting')}</h1>
+      <div className="home-minimal-hero">
+        <TypewriterGreeting key={fullGreeting} text={fullGreeting} />
 
-          <p
-            className="home-tagline"
-            dangerouslySetInnerHTML={{ __html: t('home.introHtml') }}
-          />
+        <div
+          className="home-tagline"
+          dangerouslySetInnerHTML={{ __html: t('home.introHtml') }}
+        />
 
-          <div className="home-cta-row">
-            <button
-              type="button"
-              className="home-btn-primary"
-              onClick={() => onNavigate('about', 'about')}
+        <button
+          type="button"
+          className="home-journey-link"
+          onClick={() => onNavigate('about', 'about')}
+        >
+          <span>{t('home.exploreJourneyCta')}</span>
+          <LuArrowRight size={22} className="home-journey-arrow" aria-hidden="true" />
+        </button>
+
+        <div className="home-social-icons" aria-label="Social links">
+          <a
+            href={`mailto:${EMAIL}`}
+            onClick={copyEmail}
+            className="home-social-icon-link"
+            aria-label={t('contact.email')}
+            title={EMAIL}
+          >
+            <FaEnvelope size={28} aria-hidden="true" />
+          </a>
+          {SOCIAL_ICONS.map(({ key, href, Icon, label }) => (
+            <a
+              key={key}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="home-social-icon-link"
+              aria-label={label}
+              title={label}
             >
-              <span>{t('home.aboutCta')}</span>
-              <LuArrowRight size={16} aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              className="home-btn-secondary"
-              onClick={() => onNavigate('contact')}
-            >
-              <LuMail size={15} aria-hidden="true" />
-              <span>{t('home.contactCta')}</span>
-            </button>
-          </div>
+              <Icon size={28} aria-hidden="true" />
+            </a>
+          ))}
         </div>
-
-        {/* Right: Quick Identity & Direct Contact */}
-        <div className="home-connect-card">
-          <div className="home-identity-header">
-            <img
-              src="/avatar-memoji.png"
-              alt="Abhimanyu Vishwakarma"
-              className="home-avatar"
-              width="60"
-              height="60"
-            />
-            <div className="home-identity-text">
-              <h2>Abhimanyu Vishwakarma</h2>
-            </div>
-          </div>
-
-          <div className="home-contact-list" aria-label="Contact links">
-            {/* 1. Mail */}
-            <a
-              href={`mailto:${EMAIL}`}
-              onClick={copyEmail}
-              className="home-contact-row"
-            >
-              <div className="home-contact-row-left">
-                <img src="/social icons/mail.svg" alt="" className="home-contact-icon" width="18" height="18" aria-hidden="true" />
-                <span className="home-contact-label">{t('contact.email')}</span>
-                <span className="home-contact-sub">{EMAIL}</span>
-              </div>
-              <LuArrowUpRight size={15} className="home-contact-arrow" aria-hidden="true" />
-            </a>
-
-            {/* 2. Twitter */}
-            <a
-              href="https://x.com/mrAbhimanyu07"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="home-contact-row"
-            >
-              <div className="home-contact-row-left">
-                <img src="/social icons/twitter.svg" alt="" className="home-contact-icon" width="18" height="18" aria-hidden="true" />
-                <span className="home-contact-label">Twitter</span>
-                <span className="home-contact-sub">@mrAbhimanyu07</span>
-              </div>
-              <LuArrowUpRight size={15} className="home-contact-arrow" aria-hidden="true" />
-            </a>
-
-            {/* 3. Instagram */}
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="home-contact-row"
-            >
-              <div className="home-contact-row-left">
-                <img src="/social icons/instagram.svg" alt="" className="home-contact-icon" width="18" height="18" aria-hidden="true" />
-                <span className="home-contact-label">Instagram</span>
-                <span className="home-contact-sub">@mrabhimanyu</span>
-              </div>
-              <LuArrowUpRight size={15} className="home-contact-arrow" aria-hidden="true" />
-            </a>
-
-            {/* 4. YouTube */}
-            <a
-              href="https://www.youtube.com/@mrAbhimanyuVishwakarma"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="home-contact-row"
-            >
-              <div className="home-contact-row-left">
-                <img src="/social icons/youtube.svg" alt="" className="home-contact-icon" width="18" height="18" aria-hidden="true" />
-                <span className="home-contact-label">YouTube</span>
-                <span className="home-contact-sub">@mrAbhimanyuVishwakarma</span>
-              </div>
-              <LuArrowUpRight size={15} className="home-contact-arrow" aria-hidden="true" />
-            </a>
-
-            {/* 5. GitHub */}
-            <a
-              href="https://github.com/mrAbhimanyuVishwakarma"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="home-contact-row"
-            >
-              <div className="home-contact-row-left">
-                <img src="/social icons/github.svg" alt="" className="home-contact-icon" width="18" height="18" aria-hidden="true" />
-                <span className="home-contact-label">GitHub</span>
-                <span className="home-contact-sub">mrAbhimanyuVishwakarma</span>
-              </div>
-              <LuArrowUpRight size={15} className="home-contact-arrow" aria-hidden="true" />
-            </a>
-
-            {/* 6. LinkedIn */}
-            <a
-              href="https://www.linkedin.com/in/mrabhimanyu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="home-contact-row"
-            >
-              <div className="home-contact-row-left">
-                <img src="/social icons/linkedin.svg" alt="" className="home-contact-icon" width="18" height="18" aria-hidden="true" />
-                <span className="home-contact-label">LinkedIn</span>
-                <span className="home-contact-sub">in/mrabhimanyu</span>
-              </div>
-              <LuArrowUpRight size={15} className="home-contact-arrow" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Quick Explore Strip */}
-      <div className="home-explore-strip">
-        <button
-          type="button"
-          className="home-explore-card"
-          onClick={() => onNavigate('about', 'experience')}
-        >
-          <div className="home-explore-title">
-            <span>{t('home.exploreExpTitle')}</span>
-            <LuArrowRight size={15} aria-hidden="true" />
-          </div>
-          <span className="home-explore-desc">{t('home.exploreExpDesc')}</span>
-        </button>
-
-        <button
-          type="button"
-          className="home-explore-card"
-          onClick={() => onNavigate('about', 'work')}
-        >
-          <div className="home-explore-title">
-            <span>{t('home.exploreProjTitle')}</span>
-            <LuArrowRight size={15} aria-hidden="true" />
-          </div>
-          <span className="home-explore-desc">{t('home.exploreProjDesc')}</span>
-        </button>
-
-        <button
-          type="button"
-          className="home-explore-card"
-          onClick={() => onNavigate('arcade')}
-        >
-          <div className="home-explore-title">
-            <span>{t('home.exploreArcadeTitle')}</span>
-            <LuArrowRight size={15} aria-hidden="true" />
-          </div>
-          <span className="home-explore-desc">{t('home.exploreArcadeDesc')}</span>
-        </button>
       </div>
     </main>
   );

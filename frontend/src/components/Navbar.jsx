@@ -37,21 +37,11 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen, currentPage, onNavigate }) => {
         </li>
         <li>
           <a 
-            href="#experience" 
-            onClick={(e) => {
-              e.preventDefault();
-              if (onNavigate) onNavigate('about', 'experience');
-            }}
-          >
-            {t('nav.experience')}
-          </a>
-        </li>
-        <li>
-          <a 
             href="#work" 
+            className={currentPage === 'projects' ? 'active' : ''}
             onClick={(e) => {
               e.preventDefault();
-              if (onNavigate) onNavigate('about', 'work');
+              if (onNavigate) onNavigate('projects');
             }}
           >
             {t('nav.projects')}

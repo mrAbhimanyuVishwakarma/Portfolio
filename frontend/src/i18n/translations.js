@@ -17,11 +17,12 @@ export const translations = {
     },
     home: {
       status: 'Software Engineer · Bengaluru, India',
-      greeting: "Hey, I'm Abhimanyu.",
+      greeting: 'Hello World, I am Abhimanyu',
       introHtml:
-        'I build <strong>scalable backend systems</strong>, event-driven <strong>Java & Spring Boot</strong> microservices, desktop utilities, and full-stack web applications.',
+        '<p>I am a passionate <strong>software developer from Bangalore</strong> using <strong>Java, Spring Boot, React</strong>, and more. I build scalable backend systems and modern web apps.</p><p>Driven by curiosity and a love for clean, efficient code, I\'m always exploring new technologies. For me, every project is a chance to grow, learn something new, and push the limits of what\'s possible with code.</p>',
       aboutCta: 'About Me',
       contactCta: 'Get in Touch',
+      exploreJourneyCta: 'Explore My Journey',
       exploreExpTitle: 'Experience & Skills',
       exploreExpDesc: 'Platform development, microservices, and engineering approach.',
       exploreProjTitle: 'Featured Projects',
@@ -77,19 +78,20 @@ export const translations = {
         'cognizant-sde': {
           role: 'Platform Developer',
           company: 'Cognizant (Travelers Insurance)',
-          period: 'July 2024 – Present',
+          period: 'Jul 2025 – Present · Engineer (Jul 2024 – Jun 2025)',
           description:
-            'Engineered and containerized enterprise Java & Spring Boot microservices with Docker and Apache Kafka for event-driven workflows, boosting migration efficiency by 30% with a <0.1% defect rate. Automated Jira intake pipelines, artifact deployments, and comprehensive API testing suites using Python & PowerShell, cutting manual operational effort by 40%. Standardized end-to-end CI/CD release validations across UAT and production environments, leading root-cause analysis (RCA) to rapidly diagnose and resolve deployment anomalies.',
+            'Progressed from Engineer to Platform Developer supporting Travelers Insurance backend systems and business rule workflows. Built internal automation tools including TCO Automation, BRM Forms Automation Tool, and Release Automation to streamline multi-environment testing, JIRA-driven test generation, and IBM ODM deployments. Focused on scalable Java and Spring Boot microservices, event-driven Kafka workflows, clean API design, and reliable CI/CD releases while collaborating closely with cross-functional engineering and QA teams.',
         },
         'cognizant-da': {
           role: 'Data Analyst Intern',
           company: 'Cognizant',
           period: 'January 2024 – June 2024',
           description:
-            'Developed automated ETL workflows and optimized SQL analytical models to transform raw business data into actionable reporting. Designed and deployed interactive executive dashboards using Power BI and Tableau for real-time performance tracking and data-driven decision-making.',
+            'Analyzed and transformed raw business data into actionable insights through interactive executive dashboards and automated ETL workflows. Utilized SQL, Python, Power BI, Tableau, Excel, and Alteryx to streamline reporting processes, monitor key operational metrics, and support faster data-driven decisions across stakeholder teams.',
         },
       },
       skillsLabel: 'My Skills',
+      professionalProjectsCta: 'Professional Projects →',
       skillCategories: {
         frontend: 'Frontend',
         backend: 'Backend',
@@ -98,6 +100,10 @@ export const translations = {
     },
     projects: {
       sectionLabel: 'My Work',
+      filterAll: 'All',
+      filterProfessional: 'Professional',
+      filterPersonal: 'Personal',
+      emptyCategory: 'No projects added in this category yet.',
       public: 'Public',
       private: 'Private',
       live: 'Live →',
@@ -142,6 +148,18 @@ export const translations = {
           'Engineered a zero-latency, mobile-first web platform connecting households with background-verified domestic help (cooks, housemaids, babysitters, elderly caretakers) in Durgapur.',
           'Implemented a real-time dynamic pricing calculation engine based on municipal living indices, quick-match booking funnels, and instant WhatsApp booking dispatch.',
         ],
+        'TCO Automation': [
+          'Built a PowerShell-based automation tool to streamline production verification testing workflows across multiple environments by reading workbook-driven test inputs, routing requests, caching reusable artifacts, comparing responses, and generating structured output for analysis and reporting.',
+          'Designed a desktop UI for test execution and integrated modules for configuration management, payload inspection, artifact generation, logging, and mail draft preparation for production releases, saving 55% work time overall.',
+        ],
+        'BRM Forms Automation Tool': [
+          'Built a Python-based internal automation tool for BRM workflows that analyzes JIRA boards, suggests code, and generates test plans, XML requests, and validation artifacts from business requirements.',
+          'Improved traceability, reduced manual test preparation, and centralized positive, negative, and boundary scenario coverage through a reusable PowerShell-driven workflow, saving 35–40% work time overall.',
+        ],
+        'Release Automation': [
+          'Built a PowerShell and Python-based release automation toolkit to streamline IBM ODM rule deployment workflows, branch comparison, deployment validation, and troubleshooting across Decision Center and RES environments.',
+          'Reduced manual release effort by automating packaging, publish checks, deployment verification, and failure diagnostics.',
+        ],
       },
     },
     footer: {
@@ -180,6 +198,8 @@ export const translations = {
     contactPage: {
       title: 'Contact',
       letsConnect: "Let's Connect",
+      qrTooltip: 'Open QR code',
+      qrHint: 'Scan with your phone camera to open this Contact page',
       reachOut: 'Feel free to reach out for collaborations or just to say hi!',
       emailBtn: 'Email',
       linkedinBtn: 'LinkedIn',
@@ -250,6 +270,20 @@ export const translations = {
       goal: 'GOAL!!',
       tooltip: 'Double-click to change skin! Hold to shoot!',
     },
+    errorPages: {
+      title404: 'Page Not Found',
+      desc404: 'The page or section you are looking for does not exist or has been moved.',
+      title403: 'Access Denied',
+      desc403: 'You do not have permission to view this page.',
+      title500: 'Server Error',
+      desc500: 'Something went wrong on our end while loading this page.',
+      title503: 'Service Unavailable',
+      desc503: 'This service is temporarily unavailable. Please try again shortly.',
+      redirectingBack: 'Redirecting to your previous page in {seconds}s…',
+      redirectingHome: 'Redirecting to Home in {seconds}s…',
+      goBack: 'Go Back',
+      goHome: 'Go Home',
+    },
   },
 
   DE: {
@@ -262,11 +296,12 @@ export const translations = {
     },
     home: {
       status: 'Software-Ingenieur · Bengaluru, Indien',
-      greeting: 'Hallo, ich bin Abhimanyu.',
+      greeting: 'Hallo Welt, ich bin Abhimanyu',
       introHtml:
-        'Ich entwickle <strong>skalierbare Backend-Systeme</strong>, ereignisgesteuerte <strong>Java- & Spring-Boot</strong>-Microservices, Desktop-Tools und Full-Stack-Web-Apps.',
+        '<p>Ich bin ein leidenschaftlicher <strong>Softwareentwickler aus Bangalore</strong> und arbeite mit <strong>Java, Spring Boot, React</strong> und mehr. Ich entwickle skalierbare Backend-Systeme und moderne Web-Apps.</p><p>Angetrieben von Neugier und der Liebe zu sauberem, effizientem Code entdecke ich immer wieder neue Technologien. Für mich ist jedes Projekt eine Chance zu wachsen, Neues zu lernen und die Grenzen des mit Code Möglichen zu erweitern.</p>',
       aboutCta: 'Über mich',
       contactCta: 'Kontakt aufnehmen',
+      exploreJourneyCta: 'Meinen Weg entdecken',
       exploreExpTitle: 'Erfahrung & Fähigkeiten',
       exploreExpDesc: 'Plattformentwicklung, Microservices und mein Ansatz.',
       exploreProjTitle: 'Ausgewählte Projekte',
@@ -322,19 +357,20 @@ export const translations = {
         'cognizant-sde': {
           role: 'Platform Developer',
           company: 'Cognizant (Travelers Insurance)',
-          period: 'Juli 2024 – Heute',
+          period: 'Juli 2025 – Heute · Engineer (Juli 2024 – Juni 2025)',
           description:
-            'Entwicklung und Containerisierung von Enterprise-Java- & Spring-Boot-Microservices mit Docker und Apache Kafka für ereignisgesteuerte Workflows, wodurch die Migrationseffizienz um 30 % bei einer Fehlerquote von <0,1 % gesteigert wurde. Automatisierung von Jira-Intake-Pipelines, Artefakt-Deployments und API-Test-Suites mit Python & PowerShell, was den manuellen Aufwand um 40 % reduzierte. Standardisierung von CI/CD-Release-Validierungen in UAT- und Produktionsumgebungen inklusive Root-Cause-Analysis (RCA).',
+            'Aufstieg vom Engineer zum Platform Developer für die Backend-Systeme und Business-Rule-Workflows von Travelers Insurance. Entwicklung interner Automatisierungstools wie TCO Automation, BRM Forms Automation Tool und Release Automation zur Optimierung von Multi-Environment-Tests, JIRA-gestützter Testgenerierung und IBM-ODM-Deployments. Fokus auf skalierbare Java- und Spring-Boot-Microservices, ereignisgesteuerte Kafka-Workflows, sauberes API-Design und zuverlässige CI/CD-Releases in enger Zusammenarbeit mit Engineering- und QA-Teams.',
         },
         'cognizant-da': {
           role: 'Data Analyst Praktikant',
           company: 'Cognizant',
           period: 'Januar 2024 – Juni 2024',
           description:
-            'Entwicklung automatisierter ETL-Workflows und Optimierung von SQL-Analysemodellen zur Umwandlung roher Geschäftsdaten in aussagekräftige Berichte. Gestaltung interaktiver Management-Dashboards mit Power BI und Tableau für Echtzeit-Tracking und datengestützte Entscheidungen.',
+            'Analyse und Aufbereitung von Rohdaten zu fundierten Geschäftserkenntnissen durch interaktive Dashboards und automatisierte ETL-Workflows. Einsatz von SQL, Python, Power BI, Tableau, Excel und Alteryx zur Optimierung von Reporting-Prozessen und zur datengestützten Entscheidungsfindung für Stakeholder.',
         },
       },
       skillsLabel: 'Meine Fähigkeiten',
+      professionalProjectsCta: 'Berufliche Projekte →',
       skillCategories: {
         frontend: 'Frontend',
         backend: 'Backend',
@@ -343,6 +379,10 @@ export const translations = {
     },
     projects: {
       sectionLabel: 'Meine Arbeit',
+      filterAll: 'Alle',
+      filterProfessional: 'Beruflich',
+      filterPersonal: 'Persönlich',
+      emptyCategory: 'In dieser Kategorie sind noch keine Projekte vorhanden.',
       public: 'Öffentlich',
       private: 'Privat',
       live: 'Live →',
@@ -387,6 +427,18 @@ export const translations = {
           'Mobile-First-Webplattform ohne Latenz, die Haushalte in Durgapur mit verifizierten Haushaltshilfen (Köche, Reinigungskräfte, Babysitter, Seniorenbetreuung) verbindet.',
           'Dynamische Echtzeit-Preisberechnung basierend auf lokalen Lebenshaltungsindizes, Quick-Match-Buchung und sofortigem WhatsApp-Versand.',
         ],
+        'TCO Automation': [
+          'PowerShell-basiertes Automatisierungstool für Produktions-Verifikationstests über mehrere Umgebungen hinweg mit arbeitsmappengesteuerten Eingaben, Artefakt-Caching, Antwortvergleich und strukturiertem Reporting.',
+          'Desktop-UI für die Testausführung sowie Module für Konfiguration, Payload-Inspektion, Artefakt-Generierung, Logging und E-Mail-Entwürfe entwickelt – mit 55 % Zeitersparnis.',
+        ],
+        'BRM Forms Automation Tool': [
+          'Python-basiertes internes Automatisierungstool für BRM-Workflows zur Analyse von JIRA-Boards, Code-Vorschlägen sowie zur Generierung von Testplänen, XML-Requests und Validierungsartefakten.',
+          'Verbesserte Nachverfolgbarkeit und zentralisierte Positiv-, Negativ- und Grenzwert-Szenarien über einen wiederverwendbaren PowerShell-Workflow mit 35–40 % Zeitersparnis.',
+        ],
+        'Release Automation': [
+          'PowerShell- und Python-basiertes Release-Automation-Toolkit für IBM-ODM-Regelbereitstellungen, Branch-Vergleiche, Deployment-Validierung und Fehleranalyse in Decision Center und RES.',
+          'Reduzierter manueller Release-Aufwand durch automatisiertes Packaging, Publish-Checks, Deployment-Verifikation und Fehlerdiagnose.',
+        ],
       },
     },
     footer: {
@@ -425,6 +477,8 @@ export const translations = {
     contactPage: {
       title: 'Kontakt',
       letsConnect: 'Vernetzen wir uns',
+      qrTooltip: 'QR-Code öffnen',
+      qrHint: 'Mit der Handykamera scannen, um diese Kontaktseite zu öffnen',
       reachOut: 'Melden Sie sich gerne für Kooperationen oder einfach für ein Hallo!',
       emailBtn: 'E-Mail',
       linkedinBtn: 'LinkedIn',
@@ -495,6 +549,20 @@ export const translations = {
       goal: 'TOR!!',
       tooltip: 'Doppelklick zum Wechseln! Gedrückt halten zum Schießen!',
     },
+    errorPages: {
+      title404: 'Seite nicht gefunden',
+      desc404: 'Die gesuchte Seite oder der Bereich existiert nicht oder wurde verschoben.',
+      title403: 'Zugriff verweigert',
+      desc403: 'Sie haben keine Berechtigung, diese Seite anzuzeigen.',
+      title500: 'Serverfehler',
+      desc500: 'Beim Laden dieser Seite ist auf unserer Seite ein Fehler aufgetreten.',
+      title503: 'Dienst nicht verfügbar',
+      desc503: 'Dieser Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es gleich erneut.',
+      redirectingBack: 'Weiterleitung zur vorherigen Seite in {seconds}s…',
+      redirectingHome: 'Weiterleitung zur Startseite in {seconds}s…',
+      goBack: 'Zurück',
+      goHome: 'Zur Startseite',
+    },
   },
 
   FR: {
@@ -507,11 +575,12 @@ export const translations = {
     },
     home: {
       status: 'Ingénieur Logiciel · Bengaluru, Inde',
-      greeting: 'Salut, je suis Abhimanyu.',
+      greeting: 'Bonjour le monde, je suis Abhimanyu',
       introHtml:
-        'Je conçois des <strong>systèmes backend évolutifs</strong>, des microservices <strong>Java & Spring Boot</strong>, des utilitaires desktop et des applications web full-stack.',
+        '<p>Je suis un <strong>développeur logiciel passionné de Bangalore</strong> utilisant <strong>Java, Spring Boot, React</strong> et plus encore. Je conçois des systèmes backend évolutifs et des applications web modernes.</p><p>Animé par la curiosité et l\'amour d\'un code propre et efficace, j\'explore sans cesse de nouvelles technologies. Pour moi, chaque projet est une occasion de progresser, d\'apprendre et de repousser les limites du possible avec le code.</p>',
       aboutCta: 'À propos de moi',
       contactCta: 'Me contacter',
+      exploreJourneyCta: 'Découvrir mon parcours',
       exploreExpTitle: 'Expérience & Compétences',
       exploreExpDesc: 'Développement plateforme, microservices et méthodologie.',
       exploreProjTitle: 'Projets Phares',
@@ -567,19 +636,20 @@ export const translations = {
         'cognizant-sde': {
           role: 'Développeur Plateforme',
           company: 'Cognizant (Travelers Insurance)',
-          period: 'Juillet 2024 – Présent',
+          period: 'Juil. 2025 – Présent · Ingénieur (Juil. 2024 – Juin 2025)',
           description:
-            'Conception et conteneurisation de microservices Java & Spring Boot avec Docker et Apache Kafka pour des flux événementiels, augmentant l\'efficacité de migration de 30 % avec un taux de défauts <0,1 %. Automatisation des pipelines Jira, déploiements d\'artefacts et suites de tests API en Python & PowerShell, réduisant l\'effort manuel de 40 %. Standardisation des validations CI/CD en UAT et production avec analyse des causes profondes (RCA).',
+            'Évolution d\'Ingénieur à Développeur Plateforme sur les systèmes backend et workflows de règles métier de Travelers Insurance. Conception d\'outils d\'automatisation internes — TCO Automation, BRM Forms Automation Tool et Release Automation — pour simplifier les tests multi-environnements, la génération de tests depuis JIRA et les déploiements IBM ODM. Axé sur des microservices Java et Spring Boot évolutifs, des flux Kafka événementiels, des API propres et des livraisons CI/CD fiables en collaboration avec les équipes d\'ingénierie et QA.',
         },
         'cognizant-da': {
           role: 'Stagiaire Analyste de Données',
           company: 'Cognizant',
           period: 'Janvier 2024 – Juin 2024',
           description:
-            'Développement de flux ETL automatisés et optimisation de modèles analytiques SQL pour transformer les données brutes en rapports exploitables. Conception de tableaux de bord interactifs avec Power BI et Tableau pour le suivi en temps réel.',
+            'Analyse et transformation de données brutes en indicateurs exploitables via des tableaux de bord interactifs et des workflows ETL automatisés. Utilisation de SQL, Python, Power BI, Tableau, Excel et Alteryx pour fluidifier le reporting et accompagner les décisions métier.',
         },
       },
       skillsLabel: 'Mes Compétences',
+      professionalProjectsCta: 'Projets Professionnels →',
       skillCategories: {
         frontend: 'Frontend',
         backend: 'Backend',
@@ -588,6 +658,10 @@ export const translations = {
     },
     projects: {
       sectionLabel: 'Mes Projets',
+      filterAll: 'Tous',
+      filterProfessional: 'Professionnel',
+      filterPersonal: 'Personnel',
+      emptyCategory: 'Aucun projet ajouté dans cette catégorie pour le moment.',
       public: 'Public',
       private: 'Privé',
       live: 'Voir →',
@@ -632,6 +706,18 @@ export const translations = {
           'Plateforme web mobile-first sans latence reliant les foyers de Durgapur à du personnel domestique vérifié (cuisiniers, aides ménagères, baby-sitters, aides aux seniors).',
           'Moteur de tarification dynamique en temps réel, réservation rapide et envoi instantané via WhatsApp.',
         ],
+        'TCO Automation': [
+          'Outil d\'automatisation PowerShell pour les tests de vérification en production multi-environnements : lecture d\'entrées Excel, routage de requêtes, mise en cache d\'artefacts, comparaison de réponses et reporting structuré.',
+          'Interface desktop et modules intégrés (configuration, inspection de payloads, génération d\'artefacts, logs et brouillons d\'e-mails), réduisant le temps de travail de 55 %.',
+        ],
+        'BRM Forms Automation Tool': [
+          'Outil interne Python pour les workflows BRM analysant les tableaux JIRA, suggérant du code et générant plans de test, requêtes XML et artefacts de validation à partir des exigences métier.',
+          'Traçabilité améliorée et couverture centralisée des scénarios via un workflow PowerShell réutilisable, économisant 35 à 40 % de temps de travail.',
+        ],
+        'Release Automation': [
+          'Boîte à outils d\'automatisation des livraisons en PowerShell et Python pour les déploiements de règles IBM ODM, comparaison de branches, validation et diagnostic entre Decision Center et RES.',
+          'Réduction de l\'effort manuel grâce à l\'automatisation du packaging, des vérifications de publication et du diagnostic d\'échecs.',
+        ],
       },
     },
     footer: {
@@ -670,6 +756,8 @@ export const translations = {
     contactPage: {
       title: 'Contact',
       letsConnect: 'Restons en contact',
+      qrTooltip: 'Ouvrir le code QR',
+      qrHint: 'Scannez avec l’appareil photo de votre téléphone pour ouvrir cette page',
       reachOut: 'N\'hésitez pas à me contacter pour collaborer ou simplement dire bonjour !',
       emailBtn: 'E-mail',
       linkedinBtn: 'LinkedIn',
@@ -740,6 +828,20 @@ export const translations = {
       goal: 'BUT !!',
       tooltip: 'Double-cliquez pour changer ! Maintenez pour tirer !',
     },
+    errorPages: {
+      title404: 'Page introuvable',
+      desc404: 'La page ou section demandée n’existe pas ou a été déplacée.',
+      title403: 'Accès refusé',
+      desc403: 'Vous n’avez pas l’autorisation d’accéder à cette page.',
+      title500: 'Erreur serveur',
+      desc500: 'Un problème est survenu de notre côté lors du chargement de cette page.',
+      title503: 'Service indisponible',
+      desc503: 'Ce service est temporairement indisponible. Veuillez réessayer dans un instant.',
+      redirectingBack: 'Redirection vers la page précédente dans {seconds}s…',
+      redirectingHome: 'Redirection vers l’accueil dans {seconds}s…',
+      goBack: 'Retour',
+      goHome: 'Accueil',
+    },
   },
 
   ES: {
@@ -752,11 +854,12 @@ export const translations = {
     },
     home: {
       status: 'Ingeniero de Software · Bengaluru, India',
-      greeting: 'Hola, soy Abhimanyu.',
+      greeting: 'Hola Mundo, soy Abhimanyu',
       introHtml:
-        'Construyo <strong>sistemas backend escalables</strong>, microservicios <strong>Java y Spring Boot</strong>, utilidades de escritorio y aplicaciones web full-stack.',
+        '<p>Soy un <strong>desarrollador de software apasionado de Bangalore</strong> que usa <strong>Java, Spring Boot, React</strong> y más. Construyo sistemas backend escalables y aplicaciones web modernas.</p><p>Impulsado por la curiosidad y el amor por el código limpio y eficiente, siempre estoy explorando nuevas tecnologías. Para mí, cada proyecto es una oportunidad para crecer, aprender algo nuevo y llevar más allá los límites de lo posible con el código.</p>',
       aboutCta: 'Sobre mí',
       contactCta: 'Contáctame',
+      exploreJourneyCta: 'Explorar mi trayectoria',
       exploreExpTitle: 'Experiencia y Habilidades',
       exploreExpDesc: 'Desarrollo de plataformas, microservicios y mi enfoque.',
       exploreProjTitle: 'Proyectos Destacados',
@@ -812,19 +915,20 @@ export const translations = {
         'cognizant-sde': {
           role: 'Platform Developer',
           company: 'Cognizant (Travelers Insurance)',
-          period: 'Julio 2024 – Presente',
+          period: 'Jul. 2025 – Presente · Engineer (Jul. 2024 – Jun. 2025)',
           description:
-            'Ingeniería y contenerización de microservicios Java y Spring Boot con Docker y Apache Kafka para flujos basados en eventos, mejorando la eficiencia de migración en un 30 % con <0,1 % de defectos. Automatización de pipelines en Jira, despliegues de artefactos y pruebas de API con Python y PowerShell, reduciendo el esfuerzo manual en un 40 %. Estandarización de validaciones CI/CD en UAT y producción con análisis de causa raíz (RCA).',
+            'Crecimiento de Engineer a Platform Developer en los sistemas backend y flujos de reglas de negocio de Travelers Insurance. Desarrollo de herramientas internas como TCO Automation, BRM Forms Automation Tool y Release Automation para agilizar pruebas multi-entorno, generación de pruebas desde JIRA y despliegues en IBM ODM. Enfoque en microservicios escalables con Java y Spring Boot, flujos con Kafka, diseño limpio de APIs y entregas CI/CD confiables junto a equipos de ingeniería y QA.',
         },
         'cognizant-da': {
           role: 'Practicante de Análisis de Datos',
           company: 'Cognizant',
           period: 'Enero 2024 – Junio 2024',
           description:
-            'Desarrollo de flujos ETL automatizados y optimización de modelos analíticos SQL para transformar datos sin procesar en informes accionables. Diseño de paneles ejecutivos interactivos con Power BI y Tableau para seguimiento en tiempo real.',
+            'Análisis y transformación de datos sin procesar en información accionable mediante paneles interactivos y flujos ETL automatizados. Uso de SQL, Python, Power BI, Tableau, Excel y Alteryx para optimizar reportes y apoyar decisiones basadas en datos.',
         },
       },
       skillsLabel: 'Mis Habilidades',
+      professionalProjectsCta: 'Proyectos Profesionales →',
       skillCategories: {
         frontend: 'Frontend',
         backend: 'Backend',
@@ -833,6 +937,10 @@ export const translations = {
     },
     projects: {
       sectionLabel: 'Mi Trabajo',
+      filterAll: 'Todos',
+      filterProfessional: 'Profesional',
+      filterPersonal: 'Personal',
+      emptyCategory: 'Aún no hay proyectos en esta categoría.',
       public: 'Público',
       private: 'Privado',
       live: 'En vivo →',
@@ -877,6 +985,18 @@ export const translations = {
           'Plataforma web mobile-first sin latencia que conecta hogares en Durgapur con personal doméstico verificado (cocineros, limpieza, niñeras, cuidado de mayores).',
           'Motor de precios dinámicos en tiempo real, reserva rápida y envío instantáneo por WhatsApp.',
         ],
+        'TCO Automation': [
+          'Herramienta de automatización en PowerShell para pruebas de verificación en producción en múltiples entornos: lectura de entradas en libros, enrutamiento de peticiones, caché de artefactos, comparación de respuestas y reportes.',
+          'Interfaz de escritorio con módulos de configuración, inspección de payloads, generación de artefactos, registros y borradores de correo, ahorrando un 55 % del tiempo de trabajo.',
+        ],
+        'BRM Forms Automation Tool': [
+          'Herramienta interna en Python para flujos BRM que analiza tableros de JIRA, sugiere código y genera planes de prueba, peticiones XML y artefactos de validación.',
+          'Mejoró la trazabilidad y centralizó escenarios positivos, negativos y límite mediante un flujo reutilizable en PowerShell, ahorrando entre un 35 y 40 % de tiempo.',
+        ],
+        'Release Automation': [
+          'Kit de automatización de releases en PowerShell y Python para despliegues de reglas IBM ODM, comparación de ramas, validación y diagnóstico entre Decision Center y RES.',
+          'Redujo el esfuerzo manual automatizando el empaquetado, verificaciones de publicación, validación de despliegues y diagnóstico de fallos.',
+        ],
       },
     },
     footer: {
@@ -915,6 +1035,8 @@ export const translations = {
     contactPage: {
       title: 'Contacto',
       letsConnect: 'Conectemos',
+      qrTooltip: 'Abrir código QR',
+      qrHint: 'Escanea con la cámara de tu teléfono para abrir esta página',
       reachOut: '¡No dudes en escribirme para colaborar o simplemente saludar!',
       emailBtn: 'Correo',
       linkedinBtn: 'LinkedIn',
@@ -985,6 +1107,20 @@ export const translations = {
       goal: '¡¡GOL!!',
       tooltip: '¡Doble clic para cambiar! ¡Mantén para disparar!',
     },
+    errorPages: {
+      title404: 'Página no encontrada',
+      desc404: 'La página o sección que buscas no existe o ha sido movida.',
+      title403: 'Acceso denegado',
+      desc403: 'No tienes permiso para ver esta página.',
+      title500: 'Error del servidor',
+      desc500: 'Algo salió mal de nuestro lado al cargar esta página.',
+      title503: 'Servicio no disponible',
+      desc503: 'Este servicio no está disponible temporalmente. Inténtalo de nuevo en breve.',
+      redirectingBack: 'Redirigiendo a tu página anterior en {seconds}s…',
+      redirectingHome: 'Redirigiendo al inicio en {seconds}s…',
+      goBack: 'Volver',
+      goHome: 'Ir al inicio',
+    },
   },
 
   JA: {
@@ -997,11 +1133,12 @@ export const translations = {
     },
     home: {
       status: 'ソフトウェアエンジニア · インド・ベンガルール',
-      greeting: 'こんにちは、アビマニュです。',
+      greeting: 'ハロー・ワールド、アビマニュです',
       introHtml:
-        '<strong>スケーラブルなバックエンドシステム</strong>、イベント駆動の<strong>Java & Spring Boot</strong>マイクロサービス、デスクトップツール、フルスタックWebアプリを構築しています。',
+        '<p><strong>バンガロール出身の情熱的なソフトウェア開発者</strong>として、<strong>Java、Spring Boot、React</strong>などを使い、スケーラブルなバックエンドシステムとモダンなWebアプリを構築しています。</p><p>好奇心とクリーンで効率的なコードへのこだわりを原動力に、常に新しい技術を探求しています。私にとってすべてのプロジェクトは、成長し、新しいことを学び、コードで可能な限界を押し広げる機会です。</p>',
       aboutCta: '私について',
       contactCta: 'お問い合わせ',
+      exploreJourneyCta: '私の歩みを見る',
       exploreExpTitle: '経歴とスキル',
       exploreExpDesc: 'プラットフォーム開発、マイクロサービス、開発アプローチ。',
       exploreProjTitle: '主なプロジェクト',
@@ -1057,19 +1194,20 @@ export const translations = {
         'cognizant-sde': {
           role: 'プラットフォーム開発者',
           company: 'Cognizant (Travelers Insurance)',
-          period: '2024年7月 – 現在',
+          period: '2025年7月 – 現在 · Engineer (2024年7月 – 2025年6月)',
           description:
-            'DockerとApache Kafkaを用いたイベント駆動のエンタープライズJava & Spring Bootマイクロサービスを設計・コンテナ化し、欠陥率0.1%未満で移行効率を30%向上。PythonとPowerShellでJiraパイプライン、デプロイ、APIテストを自動化し、手作業を40%削減。UATおよび本番環境でのCI/CDリリース検証を標準化し、RCAを主導。',
+            'EngineerからPlatform Developerへ昇格し、Travelers Insuranceのバックエンドシステムおよびビジネスルールワークフローを担当。TCO Automation、BRM Forms Automation Tool、Release Automationなどの社内自動化ツールを構築し、複数環境テスト、JIRA連携テスト生成、IBM ODMデプロイを効率化しました。開発チームやQAチームと連携しながら、Java・Spring Bootマイクロサービス、Kafkaイベント駆動設計、安定したCI/CDリリースに注力しています。',
         },
         'cognizant-da': {
           role: 'データアナリスト インターン',
           company: 'Cognizant',
           period: '2024年1月 – 2024年6月',
           description:
-            '自動化されたETLワークフローを構築し、SQL分析モデルを最適化して生データを実用的なレポートへ変換。Power BIとTableauを用いたインタラクティブな経営ダッシュボードを設計・公開。',
+            '生データを分析・変換し、インタラクティブなダッシュボードと自動化されたETLワークフローを通じて実用的なビジネスインサイトを提供。SQL、Python、Power BI、Tableau、Excel、Alteryxを活用し、レポーティングの効率化とデータに基づく意思決定を支援しました。',
         },
       },
       skillsLabel: 'スキル',
+      professionalProjectsCta: '実務プロジェクト →',
       skillCategories: {
         frontend: 'フロントエンド',
         backend: 'バックエンド',
@@ -1078,6 +1216,10 @@ export const translations = {
     },
     projects: {
       sectionLabel: '制作実績',
+      filterAll: 'すべて',
+      filterProfessional: '実務',
+      filterPersonal: '個人',
+      emptyCategory: 'このカテゴリのプロジェクトはまだありません。',
       public: '公開',
       private: '非公開',
       live: 'ライブ →',
@@ -1122,6 +1264,18 @@ export const translations = {
           'ドゥルガープルの家庭と身元確認済みの家事代行（料理、掃除、ベビーシッター、高齢者ケア）をつなぐモバイルファーストWebプラットフォームを構築。',
           '地域の生活指数に基づくリアルタイム動的料金計算、クイックマッチ予約、即時WhatsApp送信を実装。',
         ],
+        'TCO Automation': [
+          '複数環境の本番検証テストを効率化するPowerShellベースの自動化ツールを構築。ワークブック入力の読み込み、リクエストルーティング、成果物キャッシュ、レスポンス比較、レポート生成を自動化。',
+          'テスト実行用デスクトップUIと設定管理・ペイロード検査・ログ・メール下書き作成モジュールを統合し、作業時間を55%削減。',
+        ],
+        'BRM Forms Automation Tool': [
+          'JIRAボードを解析してコード提案やテスト計画、XMLリクエスト、検証成果物を生成するPythonベースのBRM業務自動化ツールを構築。',
+          '再利用可能なPowerShellワークフローでトレーサビリティを向上し、作業時間を35〜40%削減。',
+        ],
+        'Release Automation': [
+          'Decision CenterとRES環境間のIBM ODMルールデプロイ、ブランチ比較、検証、トラブルシューティングを効率化するPowerShell & Python製リリース自動化ツールキットを構築。',
+          'パッケージング、公開チェック、デプロイ検証、障害診断を自動化し手作業を削減。',
+        ],
       },
     },
     footer: {
@@ -1160,6 +1314,8 @@ export const translations = {
     contactPage: {
       title: 'お問い合わせ',
       letsConnect: 'つながりましょう',
+      qrTooltip: 'QRコードを表示',
+      qrHint: 'スマホのカメラでスキャンしてこの連絡先ページを開けます',
       reachOut: 'コラボレーションのご相談やちょっとしたご挨拶など、お気軽にご連絡ください！',
       emailBtn: 'メール',
       linkedinBtn: 'LinkedIn',
@@ -1229,6 +1385,20 @@ export const translations = {
       swish: 'ナイスシュート!!',
       goal: 'ゴール!!',
       tooltip: 'ダブルクリックでスキン変更！長押しでシュート！',
+    },
+    errorPages: {
+      title404: 'ページが見つかりません',
+      desc404: 'お探しのページは存在しないか、移動された可能性があります。',
+      title403: 'アクセス拒否',
+      desc403: 'このページを表示する権限がありません。',
+      title500: 'サーバーエラー',
+      desc500: 'ページの読み込み中にサーバー側でエラーが発生しました。',
+      title503: 'サービス利用不可',
+      desc503: '現在このサービスは一時的に利用できません。しばらくしてから再度お試しください。',
+      redirectingBack: '{seconds}秒後に前のページへ戻ります…',
+      redirectingHome: '{seconds}秒後にホームへ戻ります…',
+      goBack: '前のページへ',
+      goHome: 'ホームへ',
     },
   },
 };

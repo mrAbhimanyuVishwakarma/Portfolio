@@ -13,12 +13,50 @@ import SocialSidebar from './components/SocialSidebar';
 import Football from './components/Football';
 import Arcade from './components/Arcade';
 import LegalModal from './components/LegalModal';
+import ErrorPage from './components/ErrorPage';
 import Lenis from 'lenis';
+
+const ERROR_HASH_CODES = {
+  '#403': '403',
+  '#404': '404',
+  '#500': '500',
+  '#503': '503',
+};
+
+const VALID_HASHES = new Set([
+  '',
+  '#',
+  '#about',
+  '#experience',
+  '#work',
+  '#projects',
+  '#arcade',
+  '#contact',
+  '#403',
+  '#404',
+  '#500',
+  '#503',
+]);
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [isLegalModalOpen, setIsLegalModalOpen] = useState(false);
+  const [projectsCategory, setProjectsCategory] = useState('all');
+  const [lastValidPage, setLastValidPage] = useState('home');
+  const [errorCode, setErrorCode] = useState(() => {
+    if (typeof window !== 'undefined') {
+      if (ERROR_HASH_CODES[window.location.hash]) {
+        return ERROR_HASH_CODES[window.location.hash];
+      }
+      const isUnknownPath = window.location.pathname !== '/' && window.location.pathname !== '';
+      const isUnknownHash = !VALID_HASHES.has(window.location.hash);
+      if (isUnknownPath || isUnknownHash) {
+        return '404';
+      }
+    }
+    return '404';
+  });
   const lenisRef = useRef(null);
 
   useEffect(() => {
@@ -31,18 +69,17 @@ function App() {
   }, [isLegalModalOpen, isMenuOpen]);
   const [currentPage, setCurrentPage] = useState(() => {
     if (typeof window !== 'undefined') {
-      const validHashes = new Set(['', '#', '#about', '#experience', '#work', '#arcade', '#contact']);
       const isUnknownPath = window.location.pathname !== '/' && window.location.pathname !== '';
-      const isUnknownHash = !validHashes.has(window.location.hash);
-      if (isUnknownPath || isUnknownHash) {
-        return 'home';
+      const isUnknownHash = !VALID_HASHES.has(window.location.hash);
+      if (isUnknownPath || isUnknownHash || ERROR_HASH_CODES[window.location.hash]) {
+        return 'error';
       }
       if (window.location.hash === '#arcade') return 'arcade';
       if (window.location.hash === '#contact') return 'contact';
+      if (window.location.hash === '#work' || window.location.hash === '#projects') return 'projects';
       if (
         window.location.hash === '#about' ||
-        window.location.hash === '#experience' ||
-        window.location.hash === '#work'
+        window.location.hash === '#experience'
       ) {
         return 'about';
       }
@@ -50,21 +87,17 @@ function App() {
     return 'home';
   });
 
-  // Auto-Redirect Unknown URLs & Hashes to Home
   useEffect(() => {
-    const validHashes = new Set(['', '#', '#about', '#experience', '#work', '#arcade', '#contact']);
-    const isUnknownPath = window.location.pathname !== '/' && window.location.pathname !== '';
-    const isUnknownHash = !validHashes.has(window.location.hash);
-
-    if (isUnknownPath || isUnknownHash) {
-      window.history.replaceState(null, '', '/');
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { duration: 0.5 });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-  }, []);
+    const titles = {
+      home: 'mrabhimanyu.com — Abhimanyu Vishwakarma | Platform Developer',
+      about: 'About & Experience — mrabhimanyu.com',
+      projects: 'Projects Catalog — mrabhimanyu.com',
+      arcade: 'Interactive Arcade — mrabhimanyu.com',
+      contact: 'Contact — mrabhimanyu.com',
+      error: `Error ${errorCode} — mrabhimanyu.com`,
+    };
+    document.title = titles[currentPage] || titles.home;
+  }, [currentPage, errorCode]);
   
   const { theme } = useTheme();
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
@@ -76,6 +109,24 @@ function App() {
 
   // Navigation handler
   const handleNavigate = useCallback((page, targetId) => {
+    if (currentPage !== 'error') {
+      setLastValidPage(currentPage);
+    }
+    if (page === 'error') {
+      const code = targetId && ['403', '404', '500', '503'].includes(targetId) ? targetId : '404';
+      setErrorCode(code);
+      setCurrentPage('error');
+      window.history.pushState(null, '', `/#${code}`);
+      requestAnimationFrame(() => {
+        lenisRef.current?.resize();
+        if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.5 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      return;
+    }
+    if (window.location.pathname !== '/') {
+      window.history.replaceState(null, '', '/');
+    }
     if (page === 'arcade') {
       setCurrentPage('arcade');
       window.location.hash = '#arcade';
@@ -98,10 +149,27 @@ function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
+    } else if (page === 'projects' || targetId === 'work' || targetId === 'projects') {
+      const nextCat =
+        targetId === 'professional' || targetId === 'personal' || targetId === 'all'
+          ? targetId
+          : 'all';
+      setProjectsCategory(nextCat);
+      setCurrentPage('projects');
+      if (window.location.hash !== '#work') {
+        window.history.pushState(null, '', '#work');
+      }
+      requestAnimationFrame(() => {
+        lenisRef.current?.resize();
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { duration: 0.8 });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
     } else if (
       page === 'about' ||
       targetId === 'about' ||
-      targetId === 'work' ||
       targetId === 'experience'
     ) {
       const wasAbout = currentPage === 'about';
@@ -160,7 +228,10 @@ function App() {
     if (currentPage !== 'about') {
       document.querySelectorAll('.nav-links a').forEach((link) => {
         const href = link.getAttribute('href');
-        if (href === '#about' || href === '#experience' || href === '#work') {
+        if (href === '#about' || href === '#experience') {
+          link.classList.remove('active');
+        }
+        if (href === '#work' && currentPage !== 'projects') {
           link.classList.remove('active');
         }
       });
@@ -310,9 +381,9 @@ function App() {
         return;
       }
 
-      if (href === '#work') {
+      if (href === '#work' || href === '#projects') {
         e.preventDefault();
-        handleNavigateRef.current('home', 'work');
+        handleNavigateRef.current('projects');
         return;
       }
 
@@ -345,18 +416,25 @@ function App() {
 
     // Sync hash changes (e.g. browser back/forward buttons)
     const handleHashSync = () => {
-      const validHashes = new Set(['', '#', '#about', '#experience', '#work', '#arcade', '#contact']);
       const hash = window.location.hash;
-      if (!validHashes.has(hash)) {
-        setCurrentPage('home');
-        window.history.replaceState(null, '', '/');
+      const isUnknownPath = window.location.pathname !== '/' && window.location.pathname !== '';
+      if (isUnknownPath || !VALID_HASHES.has(hash)) {
+        setErrorCode('404');
+        setCurrentPage('error');
         requestAnimationFrame(() => {
           lenisRef.current?.resize();
-          if (lenisRef.current) {
-            lenisRef.current.scrollTo(0, { duration: 0.5 });
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
+          if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.5 });
+          else window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        return;
+      }
+      if (ERROR_HASH_CODES[hash]) {
+        setErrorCode(ERROR_HASH_CODES[hash]);
+        setCurrentPage('error');
+        requestAnimationFrame(() => {
+          lenisRef.current?.resize();
+          if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.5 });
+          else window.scrollTo({ top: 0, behavior: 'smooth' });
         });
         return;
       }
@@ -374,7 +452,14 @@ function App() {
           if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.5 });
           else window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-      } else if (hash === '#about' || hash === '#experience' || hash === '#work') {
+      } else if (hash === '#work' || hash === '#projects') {
+        setCurrentPage('projects');
+        requestAnimationFrame(() => {
+          lenisRef.current?.resize();
+          if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 0.5 });
+          else window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      } else if (hash === '#about' || hash === '#experience') {
         setCurrentPage('about');
         const targetId = hash.substring(1);
         setTimeout(() => {
@@ -584,22 +669,26 @@ function App() {
       <SocialSidebar />
       
       {currentPage === 'home' ? (
-        <HomePage onNavigate={handleNavigate} />
+        <>
+          <HomePage onNavigate={handleNavigate} />
+          <Football />
+        </>
       ) : currentPage === 'about' ? (
         <>
           <div className="divider"><hr /></div>
           <Contact onNavigate={handleNavigate} openLegalModal={() => setIsLegalModalOpen(true)} />
           
           <div className="divider"><hr /></div>
-          <Experience />
-
-          <div className="divider"><hr /></div>
-          <Projects />
+          <Experience onNavigate={handleNavigate} />
           
           <Football />
         </>
+      ) : currentPage === 'projects' ? (
+        <Projects key={projectsCategory} initialCategory={projectsCategory} />
       ) : currentPage === 'contact' ? (
         <ContactPage onNavigate={handleNavigate} openLegalModal={() => setIsLegalModalOpen(true)} />
+      ) : currentPage === 'error' ? (
+        <ErrorPage key={errorCode} code={errorCode} onNavigate={handleNavigate} lastPage={lastValidPage} />
       ) : (
         <Arcade onNavigate={handleNavigate} />
       )}

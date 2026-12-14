@@ -1,9 +1,12 @@
+import { useState } from 'react';
+import { FaLinkedin } from 'react-icons/fa';
+import { LuQrCode } from 'react-icons/lu';
 import { useLanguage } from '../context/LanguageContext';
+import QrCodeModal from './QrCodeModal';
 
-const Contact = ({ onNavigate, openLegalModal }) => {
+const Contact = ({ onNavigate }) => {
   const { t } = useLanguage();
-  const followers = '5K+';
-  const connections = '500+';
+  const [activeQr, setActiveQr] = useState(null);
 
   const copyEmail = () => {
     const email = 'abhimanyuvishwakarma9228@gmail.com';
@@ -48,19 +51,6 @@ const Contact = ({ onNavigate, openLegalModal }) => {
             <div className="card-content">
               <div className="card-title-area">
                 <h3>Abhimanyu Vishwakarma</h3>
-                <div className="badge-wrapper">
-                  <svg className="verified-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="M9 12l2 2 4-4" />
-                  </svg>
-                  <div className="badge-tooltip">{t('contact.verified')}</div>
-                </div>
-                <div className="badge-wrapper">
-                  <svg className="premium-badge" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                  </svg>
-                  <div className="badge-tooltip">{t('contact.linkedinPremium')}</div>
-                </div>
               </div>
               <div className="card-bio">
                 <div style={{ color: 'var(--text)', fontSize: '18px', marginBottom: '5px' }}>{t('contact.role')}</div>
@@ -87,25 +77,16 @@ const Contact = ({ onNavigate, openLegalModal }) => {
               </div>
 
               <div className="card-footer">
-                <div className="card-stats">
-                  <span className="stat" title={t('contact.followers')}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                      <circle cx="9" cy="7" r="4"></circle>
-                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
-                    {followers}
-                  </span>
-                  <span className="stat" title={t('contact.connections')}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                      <circle cx="9" cy="7" r="4"></circle>
-                    </svg>
-                    {connections}
-                  </span>
-                </div>
-                <a href="https://www.linkedin.com/in/mrabhimanyu/" target="_blank" rel="noopener noreferrer" className="hire-me-btn">{t('contact.linkedinBtn')}</a>
+                <a
+                  href="/AbhimanyuVishwakarma_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hire-me-btn"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                  {t('contact.resume')}
+                </a>
               </div>
             </div>
           </div>
@@ -116,37 +97,57 @@ const Contact = ({ onNavigate, openLegalModal }) => {
           <div className="hero-shell">
             <h1 className="hero-greeting-title">{t('contact.greeting')}</h1>
 
-            <div className="about-summary" style={{ margin: '1.2rem 0 1.6rem 0' }}>
+            <div className="about-summary" style={{ margin: '1.2rem 0 0 0' }}>
               <p className="hero-intro-desc" dangerouslySetInnerHTML={{ __html: t('contact.introHtml') }} />
-            </div>
-
-            <div className="hero-actions">
-              <a
-                href="/AbhimanyuVishwakarma_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hire-me-btn"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-                {t('contact.resume')}
-              </a>
-              <button
-                type="button"
-                className="btn-ghost"
-                onClick={openLegalModal}
-                style={{ cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-              >
-                {t('contact.privacyLegal')}
-              </button>
             </div>
           </div>
         </div>
 
-        {/* Contact Items (Email, GitHub, X, YouTube) */}
+        {/* Contact Items (LinkedIn, Email, GitHub, X, YouTube) */}
         <div className="hero-contact-links-cell" id="contact">
 
-          <a href="mailto:abhimanyuvishwakarma9228@gmail.com" className="contact-item copy-email small-bar" onClick={copyEmail}>
+          <div className="contact-item small-bar">
+            <a
+              href="https://www.linkedin.com/in/mrabhimanyu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-bar-stretched-link"
+              aria-label="LinkedIn: in/mrabhimanyu"
+            />
+            <div className="contact-left">
+              <div className="contact-icon" style={{ color: 'var(--text)' }}>
+                <FaLinkedin style={{ width: '16px', height: '16px' }} aria-hidden="true" />
+              </div>
+              <div>
+                <p className="contact-name">LinkedIn</p>
+                <p className="contact-handle">in/mrabhimanyu</p>
+              </div>
+            </div>
+            <div className="contact-right-actions">
+              <button
+                type="button"
+                className="contact-bar-qr-btn"
+                onClick={() => setActiveQr({
+                  title: 'LinkedIn',
+                  url: 'https://www.linkedin.com/in/mrabhimanyu/',
+                  displayUrl: 'linkedin.com/in/mrabhimanyu',
+                })}
+                aria-label="Show LinkedIn QR code"
+                title={t('contactPage.qrTooltip')}
+              >
+                <LuQrCode size={15} aria-hidden="true" />
+              </button>
+              <span className="contact-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
+
+          <div className="contact-item copy-email small-bar">
+            <a
+              href="mailto:abhimanyuvishwakarma9228@gmail.com"
+              className="contact-bar-stretched-link"
+              onClick={copyEmail}
+              aria-label={`${t('contact.email')}: abhimanyuvishwakarma9228@gmail.com`}
+            />
             <div className="contact-left">
               <div className="contact-icon" style={{ color: 'var(--text)' }}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" style={{ width: '16px', height: '16px' }} aria-hidden="true">
@@ -159,10 +160,32 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                 <p className="contact-handle">abhimanyuvishwakarma9228@gmail.com</p>
               </div>
             </div>
-            <span className="contact-arrow" aria-hidden="true">↗</span>
-          </a>
+            <div className="contact-right-actions">
+              <button
+                type="button"
+                className="contact-bar-qr-btn"
+                onClick={() => setActiveQr({
+                  title: t('contact.email'),
+                  url: 'mailto:abhimanyuvishwakarma9228@gmail.com',
+                  displayUrl: 'abhimanyuvishwakarma9228@gmail.com',
+                })}
+                aria-label="Show Email QR code"
+                title={t('contactPage.qrTooltip')}
+              >
+                <LuQrCode size={15} aria-hidden="true" />
+              </button>
+              <span className="contact-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
 
-          <a href="https://github.com/mrAbhimanyuVishwakarma" target="_blank" rel="noopener noreferrer" className="contact-item small-bar">
+          <div className="contact-item small-bar">
+            <a
+              href="https://github.com/mrAbhimanyuVishwakarma"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-bar-stretched-link"
+              aria-label="GitHub: mrAbhimanyuVishwakarma"
+            />
             <div className="contact-left">
               <div className="contact-icon" style={{ color: 'var(--text)' }}>
                 <svg viewBox="0 0 24 24" fill="currentColor" style={{ color: 'inherit' }} aria-hidden="true">
@@ -174,10 +197,32 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                 <p className="contact-handle">mrAbhimanyuVishwakarma</p>
               </div>
             </div>
-            <span className="contact-arrow" aria-hidden="true">↗</span>
-          </a>
+            <div className="contact-right-actions">
+              <button
+                type="button"
+                className="contact-bar-qr-btn"
+                onClick={() => setActiveQr({
+                  title: 'GitHub',
+                  url: 'https://github.com/mrAbhimanyuVishwakarma',
+                  displayUrl: 'github.com/mrAbhimanyuVishwakarma',
+                })}
+                aria-label="Show GitHub QR code"
+                title={t('contactPage.qrTooltip')}
+              >
+                <LuQrCode size={15} aria-hidden="true" />
+              </button>
+              <span className="contact-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
 
-          <a href="https://x.com/mrAbhimanyu07" target="_blank" rel="noopener noreferrer" className="contact-item small-bar">
+          <div className="contact-item small-bar">
+            <a
+              href="https://x.com/mrAbhimanyu07"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-bar-stretched-link"
+              aria-label="X (Twitter): mrAbhimanyu07"
+            />
             <div className="contact-left">
               <div className="contact-icon" style={{ color: 'var(--text)' }}>
                 <svg viewBox="0 0 24 24" fill="currentColor" style={{ color: 'inherit' }} aria-hidden="true">
@@ -189,10 +234,32 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                 <p className="contact-handle">mrAbhimanyu07</p>
               </div>
             </div>
-            <span className="contact-arrow" aria-hidden="true">↗</span>
-          </a>
+            <div className="contact-right-actions">
+              <button
+                type="button"
+                className="contact-bar-qr-btn"
+                onClick={() => setActiveQr({
+                  title: 'X (Twitter)',
+                  url: 'https://x.com/mrAbhimanyu07',
+                  displayUrl: 'x.com/mrAbhimanyu07',
+                })}
+                aria-label="Show X (Twitter) QR code"
+                title={t('contactPage.qrTooltip')}
+              >
+                <LuQrCode size={15} aria-hidden="true" />
+              </button>
+              <span className="contact-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
 
-          <a href="https://www.youtube.com/@mrAbhimanyuVishwakarma" target="_blank" rel="noopener noreferrer" className="contact-item small-bar">
+          <div className="contact-item small-bar">
+            <a
+              href="https://www.youtube.com/@mrAbhimanyuVishwakarma"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-bar-stretched-link"
+              aria-label="YouTube: @mrAbhimanyuVishwakarma"
+            />
             <div className="contact-left">
               <div className="contact-icon" style={{ color: 'var(--text)' }}>
                 <svg viewBox="0 0 24 24" fill="currentColor" style={{ color: 'inherit' }} aria-hidden="true">
@@ -204,10 +271,33 @@ const Contact = ({ onNavigate, openLegalModal }) => {
                 <p className="contact-handle">@mrAbhimanyuVishwakarma</p>
               </div>
             </div>
-            <span className="contact-arrow" aria-hidden="true">↗</span>
-          </a>
+            <div className="contact-right-actions">
+              <button
+                type="button"
+                className="contact-bar-qr-btn"
+                onClick={() => setActiveQr({
+                  title: 'YouTube',
+                  url: 'https://www.youtube.com/@mrAbhimanyuVishwakarma',
+                  displayUrl: 'youtube.com/@mrAbhimanyuVishwakarma',
+                })}
+                aria-label="Show YouTube QR code"
+                title={t('contactPage.qrTooltip')}
+              >
+                <LuQrCode size={15} aria-hidden="true" />
+              </button>
+              <span className="contact-arrow" aria-hidden="true">↗</span>
+            </div>
+          </div>
         </div>
       </div>
+
+      <QrCodeModal
+        isOpen={Boolean(activeQr)}
+        onClose={() => setActiveQr(null)}
+        title={activeQr?.title || ''}
+        url={activeQr?.url || ''}
+        displayUrl={activeQr?.displayUrl}
+      />
     </section>
   );
 };
