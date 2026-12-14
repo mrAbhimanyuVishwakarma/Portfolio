@@ -314,35 +314,37 @@ nav:not(.footer-nav) {
   transition: transform 0.3s ease-in-out, height 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-nav.nav--scrolled {
-  height: 32px;
-}
+@media (min-width: 769px) {
+  nav.nav--scrolled {
+    height: 32px;
+  }
 
-nav.nav--scrolled .nav-title {
-  font-size: 14px;
-}
+  nav.nav--scrolled .nav-title {
+    font-size: 14px;
+  }
 
-nav.nav--scrolled .nav-links {
-  gap: 1.5rem;
-}
+  nav.nav--scrolled .nav-links {
+    gap: 1.5rem;
+  }
 
-nav.nav--scrolled .nav-links a {
-  font-size: 12px;
-}
+  nav.nav--scrolled .nav-links a {
+    font-size: 12px;
+  }
 
-nav.nav--scrolled .theme-toggle {
-  width: 24px;
-  height: 24px;
-}
+  nav.nav--scrolled .theme-toggle {
+    width: 24px;
+    height: 24px;
+  }
 
-nav.nav--scrolled .theme-toggle svg {
-  width: 13px;
-  height: 13px;
-}
+  nav.nav--scrolled .theme-toggle svg {
+    width: 13px;
+    height: 13px;
+  }
 
-nav.nav--scrolled .nav-logo {
-  width: 24px;
-  height: 24px;
+  nav.nav--scrolled .nav-logo {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 /* Light mode navbar */
@@ -2831,12 +2833,120 @@ html[data-theme="light"] .project-enterprise-banner {
 }
 
 .project-enterprise-company {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.project-enterprise-period {
-  font-size: 0.78rem;
+.project-enterprise-banner .project-enterprise-client-logo {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.project-period {
+  margin: 0;
+  font-size: 0.8rem;
   color: var(--muted);
+}
+
+.project-title-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-sold-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  flex-shrink: 0;
+}
+
+html[data-theme="light"] .project-sold-badge {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.3);
+}
+
+.project-playstore-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  flex-shrink: 0;
+}
+
+html[data-theme="light"] .project-playstore-badge {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+.project-opensource-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(168, 85, 247, 0.14);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  flex-shrink: 0;
+}
+
+html[data-theme="light"] .project-opensource-badge {
+  background: rgba(126, 34, 206, 0.1);
+  color: #7e22ce;
+  border-color: rgba(126, 34, 206, 0.3);
+}
+
+.project-travelers-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: rgba(225, 37, 27, 0.14);
+  color: #f87171;
+  border: 1px solid rgba(225, 37, 27, 0.35);
+  flex-shrink: 0;
+}
+
+html[data-theme="light"] .project-travelers-badge {
+  background: rgba(225, 37, 27, 0.1);
+  color: #c81e15;
+  border-color: rgba(225, 37, 27, 0.3);
 }

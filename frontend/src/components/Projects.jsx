@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { FaGithub } from 'react-icons/fa';
+import { FaGithub, FaGooglePlay } from 'react-icons/fa';
 import { LuDownload, LuGlobe, LuTerminal } from 'react-icons/lu';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -70,6 +70,20 @@ const getProjectImages = (folderName) => {
   return images.sort();
 };
 
+const ALL_TAB_ORDER = [
+  'EatOne',
+  'AxeDrobe',
+  'Brownie Water Tracker',
+  'AxePower',
+  'TCO Automation',
+  'Release Automation',
+  'SyncNotes',
+  'SmoothCam',
+  'BRM Forms Automation Tool',
+  'HouseHelp_dgp',
+  'AuraTube',
+];
+
 const Projects = ({ initialCategory = 'all' }) => {
   const { t } = useLanguage();
   const translatedItems = t('projects.items');
@@ -80,6 +94,7 @@ const Projects = ({ initialCategory = 'all' }) => {
       category: "professional",
       period: "Jun 2026 – Aug 2026",
       company: "Cognizant",
+      travelers: true,
       desc: [
         "Built a PowerShell-based automation tool to streamline production verification testing workflows across multiple environments by reading workbook-driven test inputs, routing requests, caching reusable artifacts, comparing responses, and generating structured output for analysis and reporting.",
         "Designed a desktop UI for test execution and integrated modules for configuration management, payload inspection, artifact generation, logging, and mail draft preparation for production releases, saving 55% work time overall."
@@ -94,6 +109,7 @@ const Projects = ({ initialCategory = 'all' }) => {
       category: "professional",
       period: "Feb 2026 – May 2026",
       company: "Cognizant",
+      travelers: true,
       desc: [
         "Built a Python-based internal automation tool for BRM workflows that analyzes JIRA boards, suggests code, and generates test plans, XML requests, and validation artifacts from business requirements.",
         "Improved traceability, reduced manual test preparation, and centralized positive, negative, and boundary scenario coverage through a reusable PowerShell-driven workflow, saving 35–40% work time overall."
@@ -108,6 +124,7 @@ const Projects = ({ initialCategory = 'all' }) => {
       category: "professional",
       period: "Jan 2026 – Mar 2026",
       company: "Cognizant",
+      travelers: true,
       desc: [
         "Built a PowerShell and Python-based release automation toolkit to streamline IBM ODM rule deployment workflows, branch comparison, deployment validation, and troubleshooting across Decision Center and RES environments.",
         "Reduced manual release effort by automating packaging, publish checks, deployment verification, and failure diagnostics."
@@ -120,6 +137,8 @@ const Projects = ({ initialCategory = 'all' }) => {
     {
       title: "AxeDrobe",
       category: "personal",
+      period: "Feb 2026 – Mar 2026",
+      sold: true,
       desc: [
         "Built full-stack e-commerce order management system with independent user, product, purchase, inventory, notification modules for end-to-end workflow execution.",
         "Implemented Fast APIs using Java, Spring Boot, Typescript, MySQL, JPA-Hibernate, JWT authentication, oauth login, Kafka event flow communicate, Docker setup, and API documentation.",
@@ -134,6 +153,8 @@ const Projects = ({ initialCategory = 'all' }) => {
     {
       title: "Brownie Water Tracker",
       category: "personal",
+      period: "Nov 2026",
+      playStore: true,
       desc: [
         "Built a playful cross-platform hydration tracker featuring Brownie the capybara, personalized daily goals, quick drink logging, progress history, streaks, reminders, and millilitre or fluid-ounce support.",
         "Developed an interactive mascot pool with six animated characters, optional Supabase cloud backup, and Google Play premium purchase support through RevenueCat."
@@ -148,6 +169,8 @@ const Projects = ({ initialCategory = 'all' }) => {
     {
       title: "AxePower",
       category: "personal",
+      period: "Jun 2026 – Aug 2026",
+      openSource: true,
       desc: [
         "Built a modern Windows desktop application to automatically optimize laptop power plans based on charger connection status, featuring Eco, Smart, and Beast modes.",
         "Developed using C#, WPF, and .NET 8 with a premium Fluent Dark UI. Implemented strict MVVM architecture, background auto-switching, and safe powercfg modifications."
@@ -162,6 +185,8 @@ const Projects = ({ initialCategory = 'all' }) => {
     {
       title: "EatOne",
       category: "personal",
+      period: "Dec 2026",
+      sold: true,
       desc: [
         "Built a production-ready full-stack snack storefront with responsive product discovery, customer accounts, wishlists, persistent shopping bags, saved addresses, order history, and server-validated checkout flows.",
         "Engineered a protected owner dashboard for catalog, inventory, order, subscriber, and sales-insight management using an Express API, Supabase PostgreSQL, Vercel Functions, and Razorpay-ready payments."
@@ -175,6 +200,8 @@ const Projects = ({ initialCategory = 'all' }) => {
     {
       title: "SmoothCam",
       category: "personal",
+      period: "Sep 2026",
+      openSource: true,
       desc: [
         "Built a real-time Windows virtual camera app that enhances webcam feeds up to 60 FPS and 4K resolution using motion-estimated frame generation and GPU upscalers.",
         "Engineered with C++, DirectShow virtual camera driver, OpenCV/DirectML processing, background segmentation blur, low-light boost, noise reduction, and smart auto-framing."
@@ -189,6 +216,8 @@ const Projects = ({ initialCategory = 'all' }) => {
     {
       title: "SyncNotes",
       category: "personal",
+      period: "Mar 2026",
+      openSource: true,
       desc: [
         "Developed a lightweight Chrome browser extension and mobile companion web application for instant sticky notes and synchronized document previews across devices.",
         "Implemented zero-latency draggable floating UI, autosaving state persistence, PeerJS-powered real-time synchronization, and multi-format document preview support."
@@ -203,6 +232,7 @@ const Projects = ({ initialCategory = 'all' }) => {
     {
       title: "AuraTube",
       category: "personal",
+      period: "Aug 2025 – Sep 2025",
       hidden: true,
       desc: [
         "Built a full-stack video utility application using React front-end development and FastAPI layer for YouTube video and playlist workflow execution. Designed applications for handling video requests, handling status updates, file operations, and smooth frontend-backend communication.",
@@ -217,6 +247,7 @@ const Projects = ({ initialCategory = 'all' }) => {
     {
       title: "HouseHelp_dgp",
       category: "personal",
+      period: "Nov 2025",
       desc: [
         "Engineered a zero-latency, mobile-first web platform connecting households with background-verified domestic help (cooks, housemaids, babysitters, elderly caretakers) in Durgapur.",
         "Implemented a real-time dynamic pricing calculation engine based on municipal living indices, quick-match booking funnels, and instant WhatsApp booking dispatch."
@@ -235,9 +266,16 @@ const Projects = ({ initialCategory = 'all' }) => {
     { id: 'personal', label: t('projects.filterPersonal') },
   ];
 
-  const filteredRepos = repos.filter(
-    (repo) => !repo.hidden && (activeCategory === 'all' || repo.category === activeCategory)
-  );
+  const filteredRepos = repos
+    .filter(
+      (repo) => !repo.hidden && (activeCategory === 'all' || repo.category === activeCategory)
+    )
+    .sort((a, b) => {
+      if (activeCategory !== 'all') return 0;
+      const idxA = ALL_TAB_ORDER.indexOf(a.title);
+      const idxB = ALL_TAB_ORDER.indexOf(b.title);
+      return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+    });
 
   return (
     <section className="section is-visible projects-page-section" id="work">
@@ -278,14 +316,42 @@ const Projects = ({ initialCategory = 'all' }) => {
                   <div className="project-enterprise-icon">
                     <LuTerminal size={26} aria-hidden="true" />
                   </div>
-                  <span className="project-enterprise-company">{repo.company || 'Enterprise'}</span>
-                  {repo.period && <span className="project-enterprise-period">{repo.period}</span>}
+                  <span className="project-enterprise-company">
+                    <img
+                      src="/travelers-umbrella.svg"
+                      alt=""
+                      className="project-enterprise-client-logo"
+                      width="16"
+                      height="16"
+                      aria-hidden="true"
+                    />
+                    <span>Travelers Insurance, {repo.company || 'Cognizant'}</span>
+                  </span>
                 </div>
               )}
             </div>
             <div className="project-content">
-              <div className="project-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                <p className="project-title" style={{ margin: 0 }}>{repo.title}</p>
+              <div className="project-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px', marginBottom: '16px' }}>
+                <div className="project-title-row">
+                  <p className="project-title" style={{ margin: 0 }}>{repo.title}</p>
+                  {repo.travelers && (
+                    <span className="project-travelers-badge">
+                      <img src="/travelers-umbrella.svg" alt="" width="12" height="12" aria-hidden="true" />
+                      <span>Travelers</span>
+                    </span>
+                  )}
+                  {repo.sold && <span className="project-sold-badge">{t('projects.sold')}</span>}
+                  {repo.playStore && (
+                    <span className="project-playstore-badge">
+                      <FaGooglePlay size={11} aria-hidden="true" />
+                      <span>{t('projects.playStore')}</span>
+                    </span>
+                  )}
+                  {repo.openSource && (
+                    <span className="project-opensource-badge">{t('projects.openSource')}</span>
+                  )}
+                </div>
+                {repo.period && <p className="project-period">{repo.period}</p>}
               </div>
               <ul className="project-desc" style={{ listStyleType: 'disc', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {(translatedItems?.[repo.title] || repo.desc).map((point, i) => (
