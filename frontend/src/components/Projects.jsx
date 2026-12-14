@@ -70,6 +70,20 @@ const getProjectImages = (folderName) => {
   return images.sort();
 };
 
+const ALL_TAB_ORDER = [
+  'EatOne',
+  'AxeDrobe',
+  'Brownie Water Tracker',
+  'AxePower',
+  'TCO Automation',
+  'Release Automation',
+  'SyncNotes',
+  'SmoothCam',
+  'BRM Forms Automation Tool',
+  'HouseHelp_dgp',
+  'AuraTube',
+];
+
 const Projects = ({ initialCategory = 'all' }) => {
   const { t } = useLanguage();
   const translatedItems = t('projects.items');
@@ -235,9 +249,16 @@ const Projects = ({ initialCategory = 'all' }) => {
     { id: 'personal', label: t('projects.filterPersonal') },
   ];
 
-  const filteredRepos = repos.filter(
-    (repo) => !repo.hidden && (activeCategory === 'all' || repo.category === activeCategory)
-  );
+  const filteredRepos = repos
+    .filter(
+      (repo) => !repo.hidden && (activeCategory === 'all' || repo.category === activeCategory)
+    )
+    .sort((a, b) => {
+      if (activeCategory !== 'all') return 0;
+      const idxA = ALL_TAB_ORDER.indexOf(a.title);
+      const idxB = ALL_TAB_ORDER.indexOf(b.title);
+      return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
+    });
 
   return (
     <section className="section is-visible projects-page-section" id="work">
